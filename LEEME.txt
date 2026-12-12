@@ -1,0 +1,11 @@
+AJEDREZ LOCAL PARA ANDROID
+
+1. Descomprime este ZIP.
+2. Publica el contenido en un alojamiento HTTPS (por ejemplo, GitHub Pages o Netlify).
+   Las aplicaciones web instalables necesitan HTTPS (o localhost).
+3. Abre la dirección publicada en Chrome para Android.
+4. Usa el menú ⋮ > "Instalar aplicación" o "Añadir a pantalla de inicio".
+5. Abre Ajedrez desde el icono.
+
+La primera carga necesita Internet para descargar chess.js. Después, el navegador puede guardar los recursos para uso sin conexión.
+Para asegurar el almacenamiento de la librería, abre la página una segunda vez con Internet antes de desconectarte.

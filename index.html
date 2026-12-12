@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202d39">
+<meta name="description" content="Ajedrez local para dos jugadores en el mismo dispositivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Ajedrez Local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:#202d39;color:#fff;font-family:system-ui,Arial,sans-serif;text-align:center;min-height:100vh}
+main{width:min(100%,560px);margin:auto;padding:10px 0 20px}h1{font-size:25px;margin:8px 0;color:#f0d9b5}
+#status{font-weight:700;margin:12px 0;min-height:24px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,520px);margin:auto;border:3px solid #111;touch-action:manipulation}
+.square{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(29px,10vw,58px);user-select:none;-webkit-tap-highlight-color:transparent}
+.light{background:#f0d9b5}.dark{background:#b58863}.white-piece{color:#fff;text-shadow:1px 2px 2px #333}.black-piece{color:#171717;text-shadow:1px 1px 1px #aaa}
+.selected{background:#f6e65a!important}.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:5px solid #287b42aa;border-radius:50%}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{background:#78a65a;color:#fff;border:0;padding:13px 17px;border-radius:10px;font-size:16px;font-weight:700;min-height:48px}
+button.secondary{background:#526474}#history{background:#30404e;padding:12px;border-radius:9px;text-align:left;line-height:1.8;overflow-wrap:anywhere;min-height:42px}
+.small{font-size:13px;color:#d6dde3}.install{background:#d6a84b;color:#202d39}#installBtn{display:none}
+</style>
+</head>
+<body><main>
+<h1>♟ AJEDREZ LOCAL ♟</h1>
+<div id="status">Cargando partida…</div>
+<div id="board" aria-label="Tablero de ajedrez"></div>
+<div class="controls">
+<button onclick="undoMove()" class="secondary">↶ Deshacer</button>
+<button onclick="restart()">⟳ Reiniciar</button>
+<button id="installBtn" class="install">＋ Instalar app</button>
+</div>
+<h3>Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
+<p class="small">Dos jugadores · Un mismo celular · Toca una pieza y luego su destino.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+const game=new Chess();
+const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
+let selected=null,possible=[];
+function render(){
+ const board=document.getElementById("board");board.innerHTML="";
+ const pos=game.board();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const name="abcdefgh"[c]+(8-r),sq=document.createElement("div");
+  sq.className="square "+((r+c)%2===0?"light":"dark");
+  if(selected===name)sq.classList.add("selected");
+  const move=possible.find(m=>m.to===name);
+  if(move)sq.classList.add(move.captured||move.flags.includes("e")?"capture":"target");
+  const p=pos[r][c];
+  if(p){sq.textContent=symbols[p.color+p.type];sq.classList.add(p.color==="w"?"white-piece":"black-piece");}
+  sq.addEventListener("click",()=>clickSquare(name));board.appendChild(sq);
+ }
+ updateStatus();updateHistory();
+}
+function clickSquare(square){
+ if(game.game_over())return;
+ const piece=game.get(square);
+ if(selected){
+  const move=possible.find(m=>m.to===square);
+  if(move){
+   let promotion="q";
+   if(move.flags.includes("p")){
+    const answer=prompt("Promoción: q dama, r torre, b alfil, n caballo","q");
+    promotion=(answer||"q").toLowerCase();
+    if(!["q","r","b","n"].includes(promotion))return;
+   }
+   game.move({from:selected,to:square,promotion});selected=null;possible=[];render();return;
+  }
+ }
+ if(piece&&piece.color===game.turn()){selected=square;possible=game.moves({square,verbose:true});}
+ else{selected=null;possible=[];}
+ render();
+}
+function updateStatus(){
+ const s=document.getElementById("status");
+ if(game.in_checkmate())s.textContent="♛ ¡JAQUE MATE! Ganaron las "+(game.turn()==="w"?"NEGRAS":"BLANCAS");
+ else if(game.in_stalemate())s.textContent="EMPATE POR AHOGADO";
+ else if(game.in_draw())s.textContent="PARTIDA EMPATADA";
+ else s.textContent=(game.turn()==="w"?"⚪ Blancas":"⚫ Negras")+" juegan"+(game.in_check()?" — ¡JAQUE!":"");
+}
+function updateHistory(){
+ const h=game.history();let out="";
+ for(let i=0;i<h.length;i+=2)out+=(Math.floor(i/2)+1)+". "+h[i]+" "+(h[i+1]||"")+"  ";
+ document.getElementById("history").textContent=out||"Todavía no hay movimientos.";
+}
+function undoMove(){game.undo();selected=null;possible=[];render()}
+function restart(){game.reset();selected=null;possible=[];render()}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let installPrompt;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("installBtn").style.display="none"});
+render();
+</script>
+</body></html>
