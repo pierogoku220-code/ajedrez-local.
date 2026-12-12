@@ -1,11 +1,18 @@
-AJEDREZ LOCAL PARA ANDROID
+AJEDREZ LOCAL – ACTUALIZACIÓN DE SONIDO (VERSIÓN 4)
 
+Correcciones:
+- Se corrigió el desbloqueo del audio para navegadores Android.
+- El movimiento normal ahora tiene un efecto propio, audible y de golpe de madera: clac-toc.
+- Se aumentó la presencia del sonido de movimiento y captura con una mezcla más clara y compresión.
+- Se mantienen sonidos distintos para captura, jaque y jaque mate.
+- Se actualizó la caché del service worker a v4 para evitar que el teléfono conserve el código antiguo.
+
+CÓMO ACTUALIZAR EN GITHUB:
 1. Descomprime este ZIP.
-2. Publica el contenido en un alojamiento HTTPS (por ejemplo, GitHub Pages o Netlify).
-   Las aplicaciones web instalables necesitan HTTPS (o localhost).
-3. Abre la dirección publicada en Chrome para Android.
-4. Usa el menú ⋮ > "Instalar aplicación" o "Añadir a pantalla de inicio".
-5. Abre Ajedrez desde el icono.
+2. En el repositorio ajedrez-local, elige Agregar archivo > Cargar archivos.
+3. Sube index.html y sw.js, reemplazando los anteriores.
+4. Confirma los cambios en la rama principal.
+5. Abre la página del ajedrez en Chrome con Internet y recárgala.
+6. Cierra la aplicación instalada y vuelve a abrirla. Si no se actualiza, abre el enlace en Chrome y recarga otra vez.
 
-La primera carga necesita Internet para descargar chess.js. Después, el navegador puede guardar los recursos para uso sin conexión.
-Para asegurar el almacenamiento de la librería, abre la página una segunda vez con Internet antes de desconectarte.
+No hace falta reinstalar la aplicación. El sonido se genera en el navegador y no requiere archivos de audio extra.

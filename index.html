@@ -30,6 +30,7 @@ button.secondary{background:#526474}#history{background:#30404e;padding:12px;bor
 <button onclick="undoMove()" class="secondary">↶ Deshacer</button>
 <button onclick="restart()">⟳ Reiniciar</button>
 <button id="installBtn" class="install">＋ Instalar app</button>
+<button id="updateBtn" class="secondary">↻ Buscar actualizaciones</button>
 </div>
 <h3>Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
 <p class="small">Dos jugadores · Un mismo celular · Toca una pieza y luego su destino.</p>
@@ -169,6 +170,35 @@ function undoMove(){game.undo();selected=null;possible=[];render()}
 function restart(){game.reset();selected=null;possible=[];render()}
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 let installPrompt;
+let reloadingForUpdate=false;
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});
+async function checkForUpdates(){
+ const btn=document.getElementById('updateBtn'), original='↻ Buscar actualizaciones';
+ btn.disabled=true;btn.textContent='Buscando…';
+ try{
+  if(!('serviceWorker' in navigator))throw new Error('Este navegador no permite actualizar la aplicación.');
+  const reg=await navigator.serviceWorker.getRegistration();
+  if(!reg)throw new Error('No se encontró el servicio de la aplicación. Abre primero la página publicada en Chrome.');
+  await reg.update();
+  if(reg.waiting){btn.textContent='Instalando actualización…';reloadingForUpdate=true;reg.waiting.postMessage({type:'SKIP_WAITING'});return;}
+  const worker=reg.installing;
+  if(worker){
+   await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(new Error('La búsqueda tardó demasiado. Inténtalo de nuevo.')),25000);
+    worker.addEventListener('statechange',()=>{
+     if(worker.state==='installed'){
+      clearTimeout(timeout);
+      if(navigator.serviceWorker.controller&&reg.waiting){btn.textContent='Instalando actualización…';reloadingForUpdate=true;reg.waiting.postMessage({type:'SKIP_WAITING'});}
+      else resolve();
+     } else if(worker.state==='redundant'){clearTimeout(timeout);reject(new Error('No se pudo instalar la actualización.'));}
+    });
+   });
+   if(reloadingForUpdate)return;
+  }
+  btn.textContent='✓ Ya tienes la última versión';setTimeout(()=>{btn.textContent=original;btn.disabled=false;},2500);
+ }catch(err){alert(err.message||'No se pudo buscar actualizaciones. Comprueba tu conexión.');btn.textContent=original;btn.disabled=false;}
+}
+document.getElementById('updateBtn').addEventListener('click',checkForUpdates);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("installBtn").style.display="none"});
 render();
