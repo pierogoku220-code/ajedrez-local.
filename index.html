@@ -50,63 +50,70 @@ function initAudio(){
   audioContext=new AudioCtx();
   masterGain=audioContext.createGain();
   compressor=audioContext.createDynamicsCompressor();
-  compressor.threshold.setValueAtTime(-18,audioContext.currentTime);
-  compressor.knee.setValueAtTime(18,audioContext.currentTime);
-  compressor.ratio.setValueAtTime(4,audioContext.currentTime);
-  compressor.attack.setValueAtTime(0.003,audioContext.currentTime);
-  compressor.release.setValueAtTime(0.18,audioContext.currentTime);
-  masterGain.gain.setValueAtTime(1.35,audioContext.currentTime);
+  compressor.threshold.setValueAtTime(-24,audioContext.currentTime);
+  compressor.knee.setValueAtTime(24,audioContext.currentTime);
+  compressor.ratio.setValueAtTime(8,audioContext.currentTime);
+  compressor.attack.setValueAtTime(0.002,audioContext.currentTime);
+  compressor.release.setValueAtTime(0.22,audioContext.currentTime);
+  masterGain.gain.setValueAtTime(1.0,audioContext.currentTime);
   masterGain.connect(compressor);compressor.connect(audioContext.destination);
  }
- if(audioContext.state==='suspended')audioContext.resume();
  return true;
+}
+async function unlockAudio(){
+ try{if(initAudio() && audioContext.state==='suspended') await audioContext.resume();}catch(e){}
 }
 function tone(freq,delay,duration,type,volume,slideTo){
  const t=audioContext.currentTime+delay,osc=audioContext.createOscillator(),gain=audioContext.createGain();
  osc.type=type;osc.frequency.setValueAtTime(freq,t);
  if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,t+duration);
  gain.gain.setValueAtTime(0.0001,t);
- gain.gain.exponentialRampToValueAtTime(volume,t+0.006);
+ gain.gain.exponentialRampToValueAtTime(volume,t+0.004);
  gain.gain.exponentialRampToValueAtTime(0.0001,t+duration);
- osc.connect(gain);gain.connect(masterGain);osc.start(t);osc.stop(t+duration+0.02);
+ osc.connect(gain);gain.connect(masterGain);osc.start(t);osc.stop(t+duration+0.025);
 }
-function noiseClick(delay,duration,volume,frequency){
+function woodImpact(delay,bodyVolume=0.65,clickVolume=0.55){
  const t=audioContext.currentTime+delay;
- const length=Math.max(1,Math.floor(audioContext.sampleRate*duration));
- const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate),data=buffer.getChannelData(0);
- for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
- const src=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
- src.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(frequency,t);filter.Q.setValueAtTime(0.85,t);
- gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+0.003);gain.gain.exponentialRampToValueAtTime(0.0001,t+duration);
- src.connect(filter);filter.connect(gain);gain.connect(masterGain);src.start(t);src.stop(t+duration+0.01);
+ // Cuerpo resonante grave, como una pieza de madera tocando el tablero.
+ const osc=audioContext.createOscillator(),body=audioContext.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(185,t);osc.frequency.exponentialRampToValueAtTime(82,t+0.105);
+ body.gain.setValueAtTime(0.0001,t);body.gain.exponentialRampToValueAtTime(bodyVolume,t+0.004);body.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
+ osc.connect(body);body.connect(masterGain);osc.start(t);osc.stop(t+0.16);
+ // Ataque corto y brillante para reproducir el pequeño "clac" de la madera.
+ const len=Math.floor(audioContext.sampleRate*0.045),buffer=audioContext.createBuffer(1,len,audioContext.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+ const src=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),click=audioContext.createGain();
+ src.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(1750,t);filter.Q.setValueAtTime(0.8,t);
+ click.gain.setValueAtTime(0.0001,t);click.gain.exponentialRampToValueAtTime(clickVolume,t+0.002);click.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+ src.connect(filter);filter.connect(click);click.connect(masterGain);src.start(t);src.stop(t+0.05);
 }
-function woodMove(){
- // Golpe seco de madera con un pequeño chasquido de contacto.
- noiseClick(0,0.055,0.34,1450);
- tone(145,0,0.075,'triangle',0.24,78);
- noiseClick(0.018,0.025,0.12,3200);
-}
-function playSound(kind){
+async function playSound(kind){
  try{
   if(!initAudio())return;
+  if(audioContext.state==='suspended')await audioContext.resume();
   if(kind==='move'){
-   woodMove();
+   // Movimiento normal: un único "clac-toc" claro, fuerte y parecido a una pieza real.
+   woodImpact(0,0.88,0.72);
+   tone(260,0.008,0.065,'sine',0.16,145);
   }else if(kind==='capture'){
-   // Captura: golpe doble, más pesado que el movimiento normal.
-   noiseClick(0,0.075,0.42,1050);
-   tone(112,0,0.13,'triangle',0.34,58);
-   noiseClick(0.045,0.045,0.22,2100);
+   woodImpact(0,0.98,0.88);
+   woodImpact(0.075,0.42,0.34);
+   tone(105,0,0.17,'triangle',0.32,55);
   }else if(kind==='check'){
-   tone(740,0,0.16,'square',0.20,660);
-   tone(990,0.17,0.22,'square',0.23,880);
+   tone(740,0,0.17,'square',0.34,660);
+   tone(990,0.19,0.23,'square',0.38,880);
   }else if(kind==='mate'){
-   tone(523.25,0,0.25,'triangle',0.25);
-   tone(659.25,0.20,0.25,'triangle',0.27);
-   tone(783.99,0.40,0.28,'triangle',0.29);
-   tone(1046.5,0.62,0.55,'triangle',0.32);
+   tone(523.25,0,0.27,'triangle',0.42);
+   tone(659.25,0.21,0.27,'triangle',0.44);
+   tone(783.99,0.42,0.30,'triangle',0.47);
+   tone(1046.5,0.65,0.60,'triangle',0.52);
   }
  }catch(e){/* El juego sigue funcionando aunque el dispositivo bloquee el audio. */}
 }
+// Desbloquea el audio en el primer toque del usuario (requisito habitual de Android).
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
+
 function render(){
  const board=document.getElementById("board");board.innerHTML="";
  const pos=game.board();
@@ -122,7 +129,7 @@ function render(){
  }
  updateStatus();updateHistory();
 }
-function clickSquare(square){
+async function clickSquare(square){
  if(game.game_over())return;
  const piece=game.get(square);
  if(selected){
@@ -135,10 +142,10 @@ function clickSquare(square){
     if(!["q","r","b","n"].includes(promotion))return;
    }
    const played=game.move({from:selected,to:square,promotion});
-   if(game.in_checkmate())playSound("mate");
-   else if(game.in_check())playSound("check");
-   else if(played&&played.captured)playSound("capture");
-   else playSound("move");
+   if(game.in_checkmate())await playSound("mate");
+   else if(game.in_check())await playSound("check");
+   else if(played&&played.captured)await playSound("capture");
+   else await playSound("move");
    selected=null;possible=[];render();return;
   }
  }
