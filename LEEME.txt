@@ -1,18 +1,18 @@
-AJEDREZ LOCAL – ACTUALIZACIÓN DE SONIDO (VERSIÓN 4)
+AJEDREZ LOCAL – CORRECCIÓN V6.1
 
-Correcciones:
-- Se corrigió el desbloqueo del audio para navegadores Android.
-- El movimiento normal ahora tiene un efecto propio, audible y de golpe de madera: clac-toc.
-- Se aumentó la presencia del sonido de movimiento y captura con una mezcla más clara y compresión.
-- Se mantienen sonidos distintos para captura, jaque y jaque mate.
-- Se actualizó la caché del service worker a v4 para evitar que el teléfono conserve el código antiguo.
+Esta versión corrige el tablero que no aparecía. El paquete anterior incluía un archivo chess.min.js vacío (solo contenía un comentario), por lo que el motor de ajedrez no se cargaba y el tablero no podía dibujarse. Disculpa el error.
 
-CÓMO ACTUALIZAR EN GITHUB:
+CAMBIOS:
+- Se carga chess.js 0.10.3 desde cdnjs. La primera carga y el inicio de una partida requieren conexión a Internet para descargar el motor.
+- Se conserva el tablero y los controles con el diseño V6.
+- Se ajusta el tamaño del tablero para evitar que se salga de la pantalla en móviles.
+- Caché del service worker actualizada a v6.1.
+
+INSTALACIÓN:
 1. Descomprime este ZIP.
-2. En el repositorio ajedrez-local, elige Agregar archivo > Cargar archivos.
-3. Sube index.html y sw.js, reemplazando los anteriores.
-4. Confirma los cambios en la rama principal.
-5. Abre la página del ajedrez en Chrome con Internet y recárgala.
-6. Cierra la aplicación instalada y vuelve a abrirla. Si no se actualiza, abre el enlace en Chrome y recarga otra vez.
+2. Sube TODOS los archivos que están dentro de la carpeta ajedrez-sonidos directamente a la raíz del repositorio ajedrez-local (rama principal).
+3. Reemplaza los archivos anteriores y confirma con Commit changes.
+4. Abre la página publicada en Chrome con Internet y pulsa Buscar actualizaciones.
+5. Si no se actualiza al primer intento, cierra la app y vuelve a abrir la página en Chrome.
 
-No hace falta reinstalar la aplicación. El sonido se genera en el navegador y no requiere archivos de audio extra.
+No subas una carpeta ajedrez-sonidos dentro del repositorio: los archivos deben quedar al mismo nivel que index.html.

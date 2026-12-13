@@ -23,7 +23,7 @@ button:disabled{opacity:.7}
 button.secondary{background:#526879}
 .install{background:var(--gold);color:#202d39}#installBtn{display:none}
 #updateBtn{grid-column:1/-1;background:#344b5d}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100svh - 390px));min-width:min(94vw,320px);aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100svh - 350px));min-width:0;aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
 .square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(30px,10.8vw,66px);line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
 .light{background:var(--cream)}.dark{background:var(--wood)}
 .white-piece{color:#fff;-webkit-text-stroke:.65px #222;text-shadow:1px 2px 2px #333}
@@ -32,7 +32,7 @@ button.secondary{background:#526879}
 .history-title{font-size:18px;margin:4px 0 0;color:var(--gold)}
 #history{width:min(94vw,520px);background:var(--panel);padding:10px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.6;overflow-wrap:anywhere;min-height:42px;max-height:112px;overflow-y:auto;font-size:14px}
 .small{font-size:12px;color:#cbd5dd;margin:0 0 4px;max-width:520px}
-@media(max-height:720px){main{gap:5px}#board{width:min(92vw,460px,calc(100svh - 320px));min-width:min(92vw,270px)}.controls{gap:6px}button{min-height:40px;padding:8px 10px}#history{max-height:76px}}
+@media(max-height:720px){main{gap:5px}#board{width:min(92vw,460px,calc(100svh - 300px));min-width:0}.controls{gap:6px}button{min-height:40px;padding:8px 10px}#history{max-height:76px}}
 </style>
 </head>
 <body><main>
@@ -48,7 +48,7 @@ button.secondary{background:#526879}
 <h3 class="history-title">Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
 <p class="small">Dos jugadores · Un mismo celular · Toca una pieza y luego su destino.</p>
 </main>
-<script src="./chess.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" crossorigin="anonymous"></script>
 <script>
 const game=new Chess();
 const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
