@@ -1,7 +1,7 @@
-const CACHE="ajedrez-local-v8";
+const CACHE="ajedrez-local-v9";
 const FILES=["./","./index.html","./chess.min.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
- event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);})());
+ event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(FILES.map(async f=>{try{await cache.add(f);}catch(e){}}));})());
 });
 self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
 self.addEventListener("activate",event=>{

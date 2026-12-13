@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – VERSIÓN 8
+AJEDREZ LOCAL – VERSIÓN 9
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -33,3 +33,13 @@ V8: NUEVA INTERFAZ
 - Los botones "Instalar app" y "Buscar actualizaciones" ahora están en la pantalla de inicio.
 
 AL ACTUALIZAR EN GITHUB sube index.html y sw.js (reemplazando los anteriores). chess.min.js no cambió.
+
+
+V9: NUEVAS FUNCIONES
+- Piezas nuevas dibujadas en SVG (se ven nítidas en cualquier pantalla).
+- Se resalta la última jugada (casillas de origen y destino) y el rey en jaque se marca en rojo.
+- Piezas capturadas: debajo/encima de cada reloj se ven las piezas que ganó cada jugador y la ventaja de material (+3, +6...).
+- Jugar contra la computadora: Jugar > Contra la computadora. Elige dificultad (Fácil, Medio, Difícil) y tu color (Blancas, Negras o Azar). Si juegas de negras el tablero se gira. Deshacer quita tu última jugada y la de la computadora.
+- La partida contra la computadora también se guarda y se puede continuar.
+
+AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js. El motor cambió (ahora incluye la inteligencia de la computadora), así que chess.min.js también hay que subirlo.

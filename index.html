@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#202d39">
-<meta name="description" content="Ajedrez local para dos jugadores en el mismo dispositivo.">
+<meta name="description" content="Ajedrez local para dos jugadores o contra la computadora.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Ajedrez Local</title>
@@ -22,64 +22,148 @@ button:active{transform:translateY(1px);box-shadow:0 1px 0 #0002}
 button:disabled{opacity:.55}
 button.secondary{background:#526879}
 button.dim{background:#344b5d}
+/* Piezas (SVG) */
+.pc{stroke-width:3;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.pc.w{fill:#fbf7ec;stroke:#1d1d1d;color:#6f695d}
+.pc.b{fill:#3b3b3f;stroke:#0e0e0e;color:#a9a9b3}
+#pieces .d{fill:none;stroke:currentColor;stroke-width:2.2}
+#pieces .f{fill:currentColor;stroke:none}
 /* Pantalla de inicio */
-#home{padding-top:6vh;gap:14px}
-.logo{font-size:clamp(84px,26vw,130px);line-height:1;color:var(--gold);text-shadow:0 6px 18px #0006;margin-top:2vh}
+#home{padding-top:5vh;gap:14px}
+.logo{display:flex;justify-content:center;margin-top:2vh}
+.logo .pc{width:clamp(96px,30vw,140px);height:clamp(96px,30vw,140px);fill:var(--gold);stroke:#6b4f2a;color:#8a6a3c;filter:drop-shadow(0 6px 10px #0006)}
 .tagline{margin:0 0 10px;color:#cbd5dd;font-size:15px}
 .bigbtn{width:min(86vw,340px);min-height:68px;font-size:24px;border-radius:18px;letter-spacing:.5px}
 .midbtn{width:min(86vw,340px);min-height:52px;font-size:17px}
 .install{background:var(--gold);color:#202d39}#installBtn{display:none}
 .ver{margin-top:auto;font-size:12px;color:#8fa1b0}
-/* Elegir tiempo */
-#timeScreen h2{margin:10px 0 0;color:var(--gold);font-size:24px}
-.sub{margin:0 0 4px;color:#cbd5dd;font-size:14px}
+/* Pantallas de elección */
+.screen h2{margin:10px 0 0;color:var(--gold);font-size:24px}
+.sub{margin:4px 0 0;color:#cbd5dd;font-size:14px}
+.modebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:21px}
+.modebtn small{font-size:13px;font-weight:600;color:#e5ecd9;opacity:.9}
+.chips{width:min(92vw,420px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.chips button{background:var(--panel);border:2px solid #ffffff18;box-shadow:0 3px 0 #0003;min-height:52px}
+.chips button.sel{background:var(--green);border-color:#ffffff44}
 .timegrid{width:min(92vw,420px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .timeBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;background:var(--panel);border:2px solid #ffffff18;box-shadow:0 3px 0 #0003}
 .timeBtn b{font-size:24px;color:#fff}.timeBtn span{font-size:12px;font-weight:600;color:var(--gold)}
 .timeBtn:active{background:#3a5367}
 .timeBtn.wide{grid-column:1/-1;min-height:60px}
 /* Partida */
-#status{font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
-.clockbar{width:min(94vw,520px);display:flex;justify-content:space-between;align-items:center;padding:7px 16px;border-radius:12px;background:var(--panel);border:2px solid transparent;font-weight:750;font-size:16px}
+#gameScreen{gap:8px}
+#status{order:1;font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
+.clockbar{width:min(94vw,520px);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px;border-radius:12px;background:var(--panel);border:2px solid transparent;font-weight:750;font-size:16px;min-height:56px}
+#barB{order:2}#barW{order:4}
 .clockbar.active{border-color:var(--green);background:#35536a}
+.who{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left}
+.cap{display:flex;align-items:center;min-height:18px;font-size:12px;font-weight:700;color:#cbd5dd;flex-wrap:wrap}
+.cap .pc{width:21px;height:21px;margin-right:-4px;stroke-width:5}
+.cap .adv{margin-left:7px}
 .ctime{font-variant-numeric:tabular-nums;font-size:28px;font-weight:800;min-width:90px;text-align:right}
 .noclock .ctime{display:none}
 .clockbar.low .ctime{color:#ff8a7a}
-.boardwrap{position:relative;width:min(94vw,520px,calc(100svh - 380px));min-width:min(94vw,300px);flex:none}
+.boardwrap{order:3;position:relative;width:min(94vw,520px,calc(100svh - 400px));min-width:min(94vw,290px);flex:none}
 #board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;box-shadow:0 8px 22px #0004}
-#pauseOverlay{display:none;position:absolute;inset:0;background:#202d39ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:26px;font-weight:800;color:var(--gold);border-radius:3px}
+#pauseOverlay{display:none;position:absolute;inset:0;background:#202d39ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:26px;font-weight:800;color:var(--gold);border-radius:3px;z-index:5}
 #pauseOverlay small{font-size:14px;font-weight:600;color:#cbd5dd}
 #pauseOverlay.show{display:flex}
-.square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(30px,10.8vw,66px);line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
+.square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;user-select:none;-webkit-tap-highlight-color:transparent}
+.square .pc{position:relative;z-index:2;width:90%;height:90%;filter:drop-shadow(0 2px 1.5px #0006);pointer-events:none}
 .light{background:var(--cream)}.dark{background:var(--wood)}
-.white-piece{color:#fff;-webkit-text-stroke:.65px #222;text-shadow:1px 2px 2px #333}
-.black-piece{color:#111;text-shadow:1px 1px 1px #eee8}
-.selected{background:#f6e65a!important}.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #287b42aa;border-radius:50%}
-.gamebtns{width:min(94vw,520px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.last::before{content:"";position:absolute;inset:0;background:#f4e35a88;z-index:1}
+.incheck{background-image:radial-gradient(circle,#ff3b3bdd 0%,#ff3b3b88 45%,#ff3b3b00 72%)}
+.selected{background:#f6e65a!important}
+.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute;z-index:3}
+.capture:after{content:"";position:absolute;inset:3px;border:4px solid #287b42aa;border-radius:50%;z-index:3}
+.gamebtns{order:5;width:min(94vw,520px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .gamebtns button{font-size:13px;padding:8px 2px}
-.history-title{font-size:16px;margin:2px 0 0;color:var(--gold)}
-#history{width:min(94vw,520px);background:var(--panel);padding:8px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.55;overflow-wrap:anywhere;min-height:40px;max-height:88px;overflow-y:auto;font-size:14px}
-@media(max-height:720px){.boardwrap{width:min(92vw,460px,calc(100svh - 330px));min-width:min(92vw,260px)}#history{max-height:60px}}
+.history-title{order:6;font-size:16px;margin:2px 0 0;color:var(--gold)}
+#history{order:7;width:min(94vw,520px);background:var(--panel);padding:8px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.55;overflow-wrap:anywhere;min-height:40px;max-height:70px;overflow-y:auto;font-size:14px}
+@media(max-height:720px){.boardwrap{width:min(92vw,460px,calc(100svh - 340px));min-width:min(92vw,260px)}#history{max-height:50px}}
 </style>
 </head>
 <body><main>
+<svg id="pieces" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="base"><path d="M22 90 Q22 82 31 80 H69 Q78 82 78 90 Z"/><path d="M27 84.5 H73" class="d"/></g>
+<symbol id="p-p" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M37 80 C39 68 43 60 45 51 H55 C57 60 61 68 63 80 Z"/>
+ <rect x="35" y="43" width="30" height="9" rx="4.5"/>
+ <circle cx="50" cy="30" r="13"/>
+</symbol>
+<symbol id="p-r" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M31 80 L36 68 V46 L29 40 V17 H40 V25 H45 V17 H55 V25 H60 V17 H71 V40 L64 46 V68 L69 80 Z"/>
+ <path d="M30 40 H70 M37 46 H63 M37 67 H63" class="d"/>
+</symbol>
+<symbol id="p-n" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M29 80 C28 66 33 58 43 50 L36 50 C28 52 25 57 20 55 C15 52 16 46 22 40 C28 34 32 30 36 22 L37 11 L46 18 C50 14 55 12 59 12 C67 18 75 31 77 52 C78 64 77 72 77 80 Z"/>
+ <path d="M54 21 C62 31 66 45 66 64" class="d"/>
+ <circle cx="38" cy="31" r="2.6" class="f"/>
+ <circle cx="21" cy="47" r="1.6" class="f"/>
+</symbol>
+<symbol id="p-b" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M39 80 C41 70 44 64 45 58 H55 C56 64 59 70 61 80 Z"/>
+ <rect x="36" y="53" width="28" height="8" rx="4"/>
+ <path d="M50 16 C62 27 66 38 62 47 C60 51 56 53 55 54 H45 C44 53 40 51 38 47 C34 38 38 27 50 16 Z"/>
+ <circle cx="50" cy="13" r="5"/>
+ <path d="M50 27 V40 M44 33.5 H56" class="d"/>
+</symbol>
+<symbol id="p-q" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M30 80 L22 34 L38 52 L39 28 L50 50 L61 28 L62 52 L78 34 L70 80 Z"/>
+ <rect x="29" y="70" width="42" height="8" rx="4"/>
+ <circle cx="22" cy="31" r="5"/><circle cx="39" cy="24" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="61" cy="24" r="5"/><circle cx="78" cy="31" r="5"/>
+</symbol>
+<symbol id="p-k" viewBox="0 0 100 100">
+ <use href="#base"/>
+ <path d="M33 80 L36 63 C28 57 24 48 27 39 C30 29 42 27 50 34 C58 27 70 29 73 39 C76 48 72 57 64 63 L67 80 Z"/>
+ <path d="M46 6 H54 V12 H60 V19 H54 V30 H46 V19 H40 V12 H46 Z"/>
+ <path d="M34 68 H66" class="d"/>
+ <path d="M50 34 V45" class="d"/>
+</symbol>
+</defs>
+</svg>
 
 <!-- PANTALLA DE INICIO -->
 <section id="home" class="screen active">
- <div class="logo">♞</div>
+ <div class="logo"><svg class="pc" viewBox="0 0 100 100"><use href="#p-n"/></svg></div>
  <h1>AJEDREZ LOCAL</h1>
- <p class="tagline">Dos jugadores · Un mismo celular</p>
+ <p class="tagline">Dos jugadores o contra la computadora</p>
  <button class="bigbtn" id="playBtn">▶ Jugar</button>
  <button class="midbtn secondary" id="continueBtn" style="display:none">↺ Continuar partida</button>
  <button id="installBtn" class="midbtn install">＋ Instalar app</button>
  <button id="updateBtn" class="midbtn dim">↻ Buscar actualizaciones</button>
- <div class="ver">Versión 8</div>
+ <div class="ver">Versión 9</div>
+</section>
+
+<!-- ELEGIR MODO -->
+<section id="modeScreen" class="screen">
+ <h2>¿Cómo quieres jugar?</h2>
+ <button class="bigbtn modebtn" id="twoBtn">👥 Dos jugadores<small>En este mismo celular</small></button>
+ <button class="bigbtn modebtn" id="cpuBtn">🤖 Contra la computadora<small>Elige dificultad y color</small></button>
+ <button class="midbtn secondary" id="modeBackBtn">← Volver</button>
+</section>
+
+<!-- CONTRA LA COMPUTADORA -->
+<section id="cpuScreen" class="screen">
+ <h2>Contra la computadora</h2>
+ <p class="sub">Dificultad</p>
+ <div class="chips" id="levelChips"><button data-v="easy">Fácil</button><button data-v="medium">Medio</button><button data-v="hard">Difícil</button></div>
+ <p class="sub">Tu color</p>
+ <div class="chips" id="colorChips"><button data-v="w">⚪ Blancas</button><button data-v="b">⚫ Negras</button><button data-v="r">🎲 Azar</button></div>
+ <button class="bigbtn" id="cpuNextBtn" style="margin-top:10px">Siguiente →</button>
+ <button class="midbtn secondary" id="cpuBackBtn">← Volver</button>
 </section>
 
 <!-- ELEGIR TIEMPO -->
 <section id="timeScreen" class="screen">
  <h2>Elige el tiempo</h2>
- <p class="sub">Tiempo para cada jugador</p>
+ <p class="sub" id="timeSub">Tiempo para cada jugador</p>
  <div class="timegrid" id="timeGrid"></div>
  <button class="midbtn secondary" id="backBtn">← Volver</button>
 </section>
@@ -87,12 +171,12 @@ button.dim{background:#344b5d}
 <!-- PARTIDA -->
 <section id="gameScreen" class="screen">
  <div id="status">Cargando partida…</div>
- <div class="clockbar" id="barB"><span>⚫ Negras</span><span class="ctime" id="tB"></span></div>
+ <div class="clockbar" id="barB"><div class="who"><span id="lblB">⚫ Negras</span><div class="cap" id="capB"></div></div><span class="ctime" id="tB"></span></div>
  <div class="boardwrap">
   <div id="board" aria-label="Tablero de ajedrez"></div>
   <div id="pauseOverlay">⏸ En pausa<small>Toca para seguir</small></div>
  </div>
- <div class="clockbar" id="barW"><span>⚪ Blancas</span><span class="ctime" id="tW"></span></div>
+ <div class="clockbar" id="barW"><div class="who"><span id="lblW">⚪ Blancas</span><div class="cap" id="capW"></div></div><span class="ctime" id="tW"></span></div>
  <div class="gamebtns">
   <button id="undoBtn" class="secondary">↶ Deshacer</button>
   <button id="pauseBtn" class="secondary">⏸ Pausa</button>
@@ -108,8 +192,8 @@ button.dim{background:#344b5d}
 if(typeof Chess!=="function"){document.querySelector("main").innerHTML='<p style="padding:30px;font-weight:700">Error: no se cargó el motor de ajedrez (chess.min.js). Sube también ese archivo.</p>';throw new Error("Motor chess.min.js no cargado");}
 const $=id=>document.getElementById(id);
 const game=new Chess();
-const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
 let selected=null,possible=[];
+function pieceSvg(color,type,cls){return '<svg class="pc '+color+(cls?' '+cls:'')+'" viewBox="0 0 100 100"><use href="#p-'+type+'"/></svg>';}
 // Sonidos originales sintetizados: toque de pieza, captura, jaque y mate.
 let audioContext=null;
 let masterGain=null;
@@ -186,12 +270,21 @@ document.addEventListener('pointerdown',unlockAudio,{once:true});
 document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
 
 
+// ====== Configuración de la partida ======
+const setup={mode:"two",level:"medium",choice:"w",human:"w"};
+const LEVEL_NAMES={easy:"Fácil",medium:"Medio",hard:"Difícil"};
+const LEVEL_MS={easy:300,medium:900,hard:2000};
+function cpuColor(){return setup.human==="w"?"b":"w";}
+function isCpu(){return setup.mode==="cpu";}
+
 // ====== Pantallas ======
 let currentScreen="home";
+const SCREEN_IDS={home:"home",mode:"modeScreen",cpu:"cpuScreen",time:"timeScreen",game:"gameScreen"};
+let timeBack="mode";
 function showScreen(name){
  currentScreen=name;
- ["home","timeScreen","gameScreen"].forEach(id=>$(id).classList.toggle("active",id===(name==="home"?"home":name==="time"?"timeScreen":"gameScreen")));
- window.scrollTo&&window.scrollTo(0,0);
+ Object.keys(SCREEN_IDS).forEach(k=>$(SCREEN_IDS[k]).classList.toggle("active",k===name));
+ if(window.scrollTo)window.scrollTo(0,0);
 }
 
 // ====== Reloj ======
@@ -233,7 +326,7 @@ function updateClocks(){
  $("barB").classList.toggle("low",hasClock&&clock.b<20000);
 }
 function checkFlag(){
- if(clock.flag&&!flagHandled){flagHandled=true;playSound("mate");afterChange();}
+ if(clock.flag&&!flagHandled){flagHandled=true;cancelAI();playSound("mate");afterChange();}
 }
 
 // ====== Guardado automático ======
@@ -242,13 +335,13 @@ function save(){
  try{
   if(!game.history().length){localStorage.removeItem(SAVE_KEY);return;}
   tick();
-  localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,moves:game.history(),initial:initial,w:clock.w,b:clock.b,started:clock.started,flag:clock.flag}));
+  localStorage.setItem(SAVE_KEY,JSON.stringify({v:2,moves:game.history(),initial:initial,w:clock.w,b:clock.b,started:clock.started,flag:clock.flag,mode:setup.mode,level:setup.level,human:setup.human}));
  }catch(e){}
 }
 function readSave(){
  try{
   const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!d||d.v!==1||!Array.isArray(d.moves)||!d.moves.length||d.flag)return null;
+  if(!d||(d.v!==1&&d.v!==2)||!Array.isArray(d.moves)||!d.moves.length||d.flag)return null;
   const g=new Chess();
   for(const m of d.moves){if(!g.move(m))return null;}
   if(g.game_over())return null;
@@ -257,38 +350,141 @@ function readSave(){
 }
 function refreshHome(){$("continueBtn").style.display=readSave()?"":"none";}
 
+// ====== Computadora (corre en un Worker para no congelar la pantalla) ======
+let aiToken=0,aiBusy=false,worker=null,workerFailed=false,reqId=0,pendingReq=false,curArgs=null,curResolve=null;
+function computeHere(a,resolve){setTimeout(()=>{try{resolve(new Chess(a.fen).best_move(a.level,a.ms));}catch(e){resolve(null);}},30);}
+async function getWorker(){
+ if(worker)return worker;
+ if(workerFailed||typeof Worker==="undefined"||typeof fetch==="undefined")return null;
+ try{
+  const r=await fetch("./chess.min.js");
+  const src=await r.text();
+  const code=src+"\nonmessage=function(e){var d=e.data;try{var g=new Chess(d.fen);postMessage({id:d.id,move:g.best_move(d.level,d.ms)});}catch(err){postMessage({id:d.id,move:null});}};";
+  const w=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+  w.onerror=()=>{
+   workerFailed=true;worker=null;pendingReq=false;
+   if(curArgs&&curResolve){const a=curArgs,rs=curResolve;curArgs=null;curResolve=null;computeHere(a,rs);}
+  };
+  worker=w;return w;
+ }catch(e){workerFailed=true;return null;}
+}
+function requestMove(fen,level,ms){
+ return new Promise(async resolve=>{
+  const a={fen,level,ms};
+  const w=await getWorker();
+  if(!w){computeHere(a,resolve);return;}
+  const id=++reqId;
+  curArgs=a;curResolve=resolve;pendingReq=true;
+  const onmsg=e=>{
+   if(!e.data||e.data.id!==id)return;
+   w.removeEventListener("message",onmsg);
+   pendingReq=false;curArgs=null;curResolve=null;
+   resolve(e.data.move||null);
+  };
+  w.addEventListener("message",onmsg);
+  w.postMessage({id,fen,level,ms});
+ });
+}
+function cancelAI(){
+ aiToken++;aiBusy=false;
+ if(worker&&pendingReq){try{worker.terminate();}catch(e){}worker=null;pendingReq=false;curArgs=null;curResolve=null;}
+}
+function thinkTime(){
+ const base=LEVEL_MS[setup.level]||900;
+ if(initial>0)return Math.min(base,Math.max(150,clock[cpuColor()]/30));
+ return base;
+}
+function maybeAI(){
+ if(!isCpu()||currentScreen!=="game"||aiBusy)return;
+ if(game.game_over()||clock.flag||clock.paused)return;
+ if(game.turn()!==cpuColor())return;
+ const token=++aiToken;aiBusy=true;
+ const t0=Date.now();
+ requestMove(game.fen(),setup.level,thinkTime()).then(mv=>{
+  if(token!==aiToken)return;
+  const wait=Math.max(0,350-(Date.now()-t0));
+  setTimeout(()=>{
+   if(token!==aiToken)return;
+   aiBusy=false;
+   if(!mv||game.turn()!==cpuColor()||game.game_over()||clock.flag||clock.paused){render();return;}
+   tick();checkFlag();if(clock.flag)return;
+   applyMove(mv.from,mv.to,mv.promotion||"q");
+  },wait);
+ });
+}
+
 // ====== Partida ======
-function newGame(min){
+function newGame(min,keepColor){
+ cancelAI();
  initial=min*60000;
+ if(isCpu()&&!keepColor)setup.human=setup.choice==="r"?(Math.random()<0.5?"w":"b"):setup.choice;
  game.reset();selected=null;possible=[];
  Object.assign(clock,{w:initial,b:initial,running:false,last:0,started:false,flag:null,paused:false});
  flagHandled=false;
- showScreen("game");afterChange();
+ showScreen("game");afterChange();maybeAI();
 }
 function continueGame(){
  const d=readSave();if(!d)return;
+ cancelAI();
+ setup.mode=d.mode==="cpu"?"cpu":"two";
+ if(d.level)setup.level=d.level;
+ if(d.human)setup.human=d.human;
  game.reset();d.moves.forEach(m=>game.move(m));
  initial=d.initial||0;selected=null;possible=[];
  Object.assign(clock,{w:d.w,b:d.b,running:false,last:0,started:initial>0,flag:null,paused:initial>0});
  flagHandled=false;
- showScreen("game");afterChange();
+ showScreen("game");afterChange();maybeAI();
 }
 function afterChange(){refreshRunning();render();save();}
 
+function updateCaptured(){
+ const START={p:8,n:2,b:2,r:2,q:1},PTS={p:1,n:3,b:3,r:5,q:9},ORDER=["q","r","b","n","p"];
+ const cnt={w:{p:0,n:0,b:0,r:0,q:0},b:{p:0,n:0,b:0,r:0,q:0}};
+ game.board().forEach(row=>row.forEach(p=>{if(p&&p.type!=="k")cnt[p.color][p.type]++;}));
+ let diff=0;
+ ORDER.forEach(t=>{diff+=(cnt.w[t]-cnt.b[t])*PTS[t];});
+ function icons(lostColor,adv){
+  let h="";
+  ORDER.forEach(t=>{const miss=Math.max(0,START[t]-cnt[lostColor][t]);for(let i=0;i<miss;i++)h+=pieceSvg(lostColor,t);});
+  return h+(adv>0?'<span class="adv">+'+adv+'</span>':"");
+ }
+ $("capW").innerHTML=icons("b",diff>0?diff:0);
+ $("capB").innerHTML=icons("w",diff<0?-diff:0);
+}
+function updateLabels(){
+ const flipped=isCpu()&&setup.human==="b";
+ $("barB").style.order=flipped?4:2;
+ $("barW").style.order=flipped?2:4;
+ if(isCpu()){
+  const me=setup.human,cpu="🤖 Computadora ("+LEVEL_NAMES[setup.level]+")";
+  $("lblW").textContent=me==="w"?"⚪ Tú":"⚪ "+cpu;
+  $("lblB").textContent=me==="b"?"⚫ Tú":"⚫ "+cpu;
+ }else{$("lblW").textContent="⚪ Blancas";$("lblB").textContent="⚫ Negras";}
+}
+function kingSquare(color){
+ const pos=game.board();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=pos[r][c];if(p&&p.type==="k"&&p.color===color)return "abcdefgh"[c]+(8-r);}
+ return null;
+}
 function render(){
  const board=$("board");board.innerHTML="";
- const pos=game.board();
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+ const pos=game.board(),flipped=isCpu()&&setup.human==="b";
+ const hist=game.history({verbose:true}),lm=hist.length?hist[hist.length-1]:null;
+ const checkSq=game.in_check()?kingSquare(game.turn()):null;
+ for(let dr=0;dr<8;dr++)for(let dc=0;dc<8;dc++){
+  const r=flipped?7-dr:dr,c=flipped?7-dc:dc;
   const name="abcdefgh"[c]+(8-r),sq=document.createElement("div");
   sq.className="square "+((r+c)%2===0?"light":"dark");
+  if(lm&&(lm.from===name||lm.to===name))sq.classList.add("last");
+  if(checkSq===name)sq.classList.add("incheck");
   if(selected===name)sq.classList.add("selected");
   const move=possible.find(m=>m.to===name);
   if(move)sq.classList.add(move.captured||move.flags.includes("e")?"capture":"target");
   const p=pos[r][c];
-  if(p){sq.textContent=symbols[p.color+p.type];sq.classList.add(p.color==="w"?"white-piece":"black-piece");}
+  if(p)sq.innerHTML=pieceSvg(p.color,p.type);
   sq.addEventListener("click",()=>clickSquare(name));board.appendChild(sq);
  }
- updateStatus();updateHistory();updateClocks();
+ updateLabels();updateStatus();updateHistory();updateClocks();updateCaptured();
  const canPause=initial>0&&clock.started&&!clock.flag&&!game.game_over();
  $("pauseBtn").style.display=initial>0?"":"none";
  $("pauseBtn").disabled=!canPause;
@@ -296,9 +492,24 @@ function render(){
  $("pauseOverlay").classList.toggle("show",clock.paused&&canPause);
  $("undoBtn").disabled=!!clock.flag;
 }
+function applyMove(from,to,promotion){
+ const played=game.move({from,to,promotion});
+ selected=null;possible=[];
+ if(!played){render();return false;}
+ if(initial>0&&!clock.started)clock.started=true;
+ afterChange();
+ // El sonido se reproduce después de dibujar el tablero y sin esperar, para que nunca bloquee el juego.
+ if(game.in_checkmate())playSound("mate");
+ else if(game.in_check())playSound("check");
+ else if(played.captured)playSound("capture");
+ else playSound("move");
+ maybeAI();
+ return true;
+}
 function clickSquare(square){
  tick();checkFlag();
  if(game.game_over()||clock.flag||clock.paused)return;
+ if(isCpu()&&game.turn()!==setup.human)return;
  const piece=game.get(square);
  if(selected){
   const move=possible.find(m=>m.to===square);
@@ -310,16 +521,7 @@ function clickSquare(square){
     if(!["q","r","b","n"].includes(promotion))return;
     tick();checkFlag();if(clock.flag)return;
    }
-   const played=game.move({from:selected,to:square,promotion});
-   selected=null;possible=[];
-   if(!played){render();return;}
-   if(initial>0&&!clock.started)clock.started=true;
-   afterChange();
-   // El sonido se reproduce después de dibujar el tablero y sin esperar, para que nunca bloquee el juego.
-   if(game.in_checkmate())playSound("mate");
-   else if(game.in_check())playSound("check");
-   else if(played.captured)playSound("capture");
-   else playSound("move");
+   applyMove(selected,square,promotion);
    return;
   }
  }
@@ -327,13 +529,21 @@ function clickSquare(square){
  else{selected=null;possible=[];}
  render();
 }
+function winnerText(color){
+ if(isCpu())return color===setup.human?"¡Ganaste! 🎉":"Ganó la computadora";
+ return "Ganaron las "+(color==="w"?"BLANCAS":"NEGRAS");
+}
 function updateStatus(){
  const s=$("status");
- if(clock.flag)s.textContent="⏱ ¡Se acabó el tiempo! Ganaron las "+(clock.flag==="w"?"NEGRAS":"BLANCAS");
- else if(game.in_checkmate())s.textContent="♛ ¡JAQUE MATE! Ganaron las "+(game.turn()==="w"?"NEGRAS":"BLANCAS");
+ if(clock.flag)s.textContent="⏱ ¡Se acabó el tiempo! "+winnerText(clock.flag==="w"?"b":"w");
+ else if(game.in_checkmate())s.textContent="♛ ¡JAQUE MATE! "+winnerText(game.turn()==="w"?"b":"w");
  else if(game.in_stalemate())s.textContent="EMPATE POR AHOGADO";
  else if(game.in_draw())s.textContent="PARTIDA EMPATADA";
  else if(clock.paused)s.textContent="⏸ Partida en pausa";
+ else if(isCpu()){
+  if(game.turn()===cpuColor())s.textContent="🤖 La computadora piensa…";
+  else s.textContent="Tu turno "+(game.turn()==="w"?"⚪":"⚫")+(game.in_check()?" — ¡JAQUE!":"");
+ }
  else s.textContent=(game.turn()==="w"?"⚪ Blancas":"⚫ Negras")+" juegan"+(game.in_check()?" — ¡JAQUE!":"");
 }
 function updateHistory(){
@@ -345,28 +555,38 @@ function updateHistory(){
 function undoMove(){
  if(clock.flag)return;
  tick();checkFlag();if(clock.flag)return;
- if(!game.history().length)return;
- game.undo();
+ const len=game.history().length;
+ if(!len)return;
+ cancelAI();
+ if(isCpu()){
+  // Deshacer quita la jugada de la computadora y la tuya, para volver a tu turno.
+  let n=game.turn()===setup.human?2:1;
+  if(n>len)n=len;
+  if(game.turn()===setup.human&&setup.human==="b"&&len===1)return;
+  for(let i=0;i<n;i++)game.undo();
+ }else game.undo();
  if(!game.history().length&&initial>0){clock.started=false;clock.w=clock.b=initial;clock.paused=false;}
- selected=null;possible=[];afterChange();
+ selected=null;possible=[];afterChange();maybeAI();
 }
 function togglePause(){
  if(!(initial>0&&clock.started)||clock.flag||game.game_over())return;
  tick();checkFlag();if(clock.flag)return;
- clock.paused=!clock.paused;afterChange();
+ clock.paused=!clock.paused;
+ if(clock.paused)cancelAI();
+ afterChange();maybeAI();
 }
 function restart(){
  if(game.history().length&&!game.game_over()&&!clock.flag&&!confirm("¿Reiniciar la partida con el mismo tiempo?"))return;
- newGame(initial/60000);
+ newGame(initial/60000,true);
 }
 function goMenu(){
- tick();checkFlag();
+ tick();checkFlag();cancelAI();
  if(initial>0&&clock.started&&!clock.flag&&!game.game_over())clock.paused=true;
  refreshRunning();save();
  refreshHome();showScreen("home");
 }
 
-// ====== Botones y pantalla de tiempo ======
+// ====== Botones y pantallas de elección ======
 const TIMES=[[0,"Sin reloj","Jugar libre",true],[1,"1 min","Bala"],[3,"3 min","Blitz"],[5,"5 min","Blitz"],[10,"10 min","Rápida"],[15,"15 min","Rápida"],[30,"30 min","Clásica"]];
 TIMES.forEach(([min,label,sub,wide])=>{
  const b=document.createElement("button");
@@ -374,12 +594,29 @@ TIMES.forEach(([min,label,sub,wide])=>{
  b.innerHTML="<b>"+label+"</b><span>"+sub+"</span>";
  b.addEventListener("click",()=>{
   if(readSave()&&!confirm("Hay una partida guardada. ¿Empezar una nueva y borrarla?"))return;
-  newGame(min);
+  newGame(min,false);
  });
  $("timeGrid").appendChild(b);
 });
-$("playBtn").addEventListener("click",()=>showScreen("time"));
-$("backBtn").addEventListener("click",()=>{refreshHome();showScreen("home");});
+function wireChips(containerId,key){
+ const box=$(containerId);
+ function paint(){Array.from(box.children).forEach(b=>b.classList.toggle("sel",b.dataset.v===setup[key]));}
+ Array.from(box.children).forEach(b=>b.addEventListener("click",()=>{setup[key]=b.dataset.v;paint();}));
+ paint();
+}
+wireChips("levelChips","level");
+wireChips("colorChips","choice");
+function goTime(){
+ $("timeSub").textContent=isCpu()?"Contra la computadora · "+LEVEL_NAMES[setup.level]:"Tiempo para cada jugador";
+ showScreen("time");
+}
+$("playBtn").addEventListener("click",()=>showScreen("mode"));
+$("modeBackBtn").addEventListener("click",()=>{refreshHome();showScreen("home");});
+$("twoBtn").addEventListener("click",()=>{setup.mode="two";timeBack="mode";goTime();});
+$("cpuBtn").addEventListener("click",()=>{setup.mode="cpu";showScreen("cpu");});
+$("cpuBackBtn").addEventListener("click",()=>showScreen("mode"));
+$("cpuNextBtn").addEventListener("click",()=>{timeBack="cpu";goTime();});
+$("backBtn").addEventListener("click",()=>showScreen(timeBack));
 $("continueBtn").addEventListener("click",continueGame);
 $("undoBtn").addEventListener("click",undoMove);
 $("pauseBtn").addEventListener("click",togglePause);
