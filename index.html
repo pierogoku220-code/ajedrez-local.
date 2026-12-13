@@ -12,8 +12,8 @@
 :root{color-scheme:dark;--bg:#202d39;--panel:#2d4050;--cream:#f0d9b5;--wood:#c3a184;--gold:#e8c995;--green:#78a65a}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
-body{margin:0;padding:calc(env(safe-area-inset-top) + 5px) 10px calc(env(safe-area-inset-bottom) + 10px);background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;min-height:100vh;min-height:100dvh}
-main{width:min(100%,560px);margin:0 auto;padding:2px 0 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+body{margin:0;padding:calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;min-height:100svh}
+main{width:min(100%,560px);margin:0 auto;padding:4px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
 h1{font-size:clamp(21px,5.5vw,29px);line-height:1.15;margin:4px 0 0;color:var(--gold);letter-spacing:.4px}
 #status{font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
 .controls{width:min(94vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto 2px}
@@ -23,7 +23,7 @@ button:disabled{opacity:.7}
 button.secondary{background:#526879}
 .install{background:var(--gold);color:#202d39}#installBtn{display:none}
 #updateBtn{grid-column:1/-1;background:#344b5d}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100dvh - 300px));min-width:0;aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100svh - 390px));min-width:min(94vw,320px);aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
 .square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(30px,10.8vw,66px);line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
 .light{background:var(--cream)}.dark{background:var(--wood)}
 .white-piece{color:#fff;-webkit-text-stroke:.65px #222;text-shadow:1px 2px 2px #333}
@@ -32,7 +32,7 @@ button.secondary{background:#526879}
 .history-title{font-size:18px;margin:4px 0 0;color:var(--gold)}
 #history{width:min(94vw,520px);background:var(--panel);padding:10px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.6;overflow-wrap:anywhere;min-height:42px;max-height:112px;overflow-y:auto;font-size:14px}
 .small{font-size:12px;color:#cbd5dd;margin:0 0 4px;max-width:520px}
-@media(max-height:720px){main{gap:4px}h1{font-size:20px}#status{min-height:27px;padding:4px 12px}.controls{gap:5px}button{min-height:36px;padding:7px 9px;font-size:13px}#board{width:min(92vw,460px,calc(100dvh - 255px));min-width:0}.history-title{font-size:16px}#history{max-height:58px;padding:7px 10px}.small{font-size:11px}}
+@media(max-height:720px){main{gap:5px}#board{width:min(92vw,460px,calc(100svh - 320px));min-width:min(92vw,270px)}.controls{gap:6px}button{min-height:40px;padding:8px 10px}#history{max-height:76px}}
 </style>
 </head>
 <body><main>
@@ -181,54 +181,37 @@ function updateHistory(){
 }
 function undoMove(){game.undo();selected=null;possible=[];render()}
 function restart(){game.reset();selected=null;possible=[];render()}
-
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 let installPrompt;
 let reloadingForUpdate=false;
-if("serviceWorker" in navigator){
- window.addEventListener("load",async()=>{
-  try{await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});}
-  catch(error){console.warn("No se pudo registrar el servicio de actualización:",error);}
- });
- navigator.serviceWorker.addEventListener("controllerchange",()=>{
-  if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}
- });
-}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});
 async function checkForUpdates(){
- const btn=document.getElementById("updateBtn");
- const original="↻ Buscar actualizaciones";
- btn.disabled=true;btn.textContent="Buscando actualización…";
+ const btn=document.getElementById('updateBtn'), original='↻ Buscar actualizaciones';
+ btn.disabled=true;btn.textContent='Buscando…';
  try{
-  if(!("serviceWorker" in navigator))throw new Error("Abre la página publicada desde Chrome para poder actualizar.");
+  if(!('serviceWorker' in navigator))throw new Error('Este navegador no permite actualizar la aplicación.');
   let reg=await navigator.serviceWorker.getRegistration();
   if(!reg)reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
   await reg.update();
-  if(reg.waiting){
-   btn.textContent="Instalando…";reloadingForUpdate=true;
-   reg.waiting.postMessage({type:"SKIP_WAITING"});
-   return;
-  }
-  if(reg.installing){
-   const worker=reg.installing;
+  if(reg.waiting){btn.textContent='Instalando actualización…';reloadingForUpdate=true;reg.waiting.postMessage({type:'SKIP_WAITING'});return;}
+  const worker=reg.installing;
+  if(worker){
    await new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>reject(new Error("La actualización tardó demasiado. Revisa tu conexión y vuelve a intentarlo.")),20000);
-    worker.addEventListener("statechange",()=>{
-     if(worker.state==="installed"){
-      clearTimeout(timer);
-      if(reg.waiting){btn.textContent="Instalando…";reloadingForUpdate=true;reg.waiting.postMessage({type:"SKIP_WAITING"});}
+    const timeout=setTimeout(()=>reject(new Error('La búsqueda tardó demasiado. Inténtalo de nuevo.')),25000);
+    worker.addEventListener('statechange',()=>{
+     if(worker.state==='installed'){
+      clearTimeout(timeout);
+      if(navigator.serviceWorker.controller&&reg.waiting){btn.textContent='Instalando actualización…';reloadingForUpdate=true;reg.waiting.postMessage({type:'SKIP_WAITING'});}
       else resolve();
-     }else if(worker.state==="redundant"){clearTimeout(timer);reject(new Error("Chrome no pudo instalar la actualización. Comprueba que los archivos estén en la raíz de GitHub."));}
+     } else if(worker.state==='redundant'){clearTimeout(timeout);reject(new Error('No se pudo instalar la actualización.'));}
     });
    });
    if(reloadingForUpdate)return;
   }
-  btn.textContent="✓ Aplicación actualizada";
-  setTimeout(()=>{btn.textContent=original;btn.disabled=false;},3000);
- }catch(error){
-  alert(error.message||"No se pudo actualizar. Abre la página de GitHub Pages y vuelve a intentarlo.");
-  btn.textContent=original;btn.disabled=false;
- }
+  btn.textContent='✓ Ya tienes la última versión';setTimeout(()=>{btn.textContent=original;btn.disabled=false;},2500);
+ }catch(err){alert(err.message||'No se pudo buscar actualizaciones. Comprueba tu conexión.');btn.textContent=original;btn.disabled=false;}
 }
-document.getElementById("updateBtn").addEventListener("click",checkForUpdates);
+document.getElementById('updateBtn').addEventListener('click',checkForUpdates);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("installBtn").style.display="none"});
 render();

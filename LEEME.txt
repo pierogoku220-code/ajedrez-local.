@@ -18,4 +18,4 @@ CÓMO ACTUALIZAR EN GITHUB:
 No hace falta reinstalar la aplicación. El sonido se genera en el navegador y no requiere archivos de audio extra.
 
 
-VERSIÓN V6.2: tablero adaptable, controles encima del tablero, motor chess.js local y actualización de service worker corregida. Sube todos los archivos de esta carpeta directamente a la raíz del repositorio GitHub.
+V6.3: corregida la carga del motor chess.js. Se carga desde CDNJS (requiere Internet al abrir el juego). No uses el chess.min.js antiguo de 85 bytes; ya no se referencia.
