@@ -13,44 +13,100 @@
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{margin:0;padding:calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;min-height:100svh}
-main{width:min(100%,560px);margin:0 auto;padding:4px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+main{width:min(100%,560px);margin:0 auto;padding:4px 0 12px}
+.screen{display:none;flex-direction:column;align-items:center;gap:10px;width:100%}
+.screen.active{display:flex}
 h1{font-size:clamp(21px,5.5vw,29px);line-height:1.15;margin:4px 0 0;color:var(--gold);letter-spacing:.4px}
-#status{font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
-.controls{width:min(94vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto 2px}
-button{appearance:none;background:var(--green);color:#fff;border:0;padding:10px 12px;border-radius:13px;font-size:15px;font-weight:750;min-height:44px;box-shadow:0 3px 0 #0002;touch-action:manipulation}
+button{appearance:none;background:var(--green);color:#fff;border:0;padding:10px 12px;border-radius:13px;font-size:15px;font-weight:750;min-height:44px;box-shadow:0 3px 0 #0002;touch-action:manipulation;font-family:inherit}
 button:active{transform:translateY(1px);box-shadow:0 1px 0 #0002}
-button:disabled{opacity:.7}
+button:disabled{opacity:.55}
 button.secondary{background:#526879}
+button.dim{background:#344b5d}
+/* Pantalla de inicio */
+#home{padding-top:6vh;gap:14px}
+.logo{font-size:clamp(84px,26vw,130px);line-height:1;color:var(--gold);text-shadow:0 6px 18px #0006;margin-top:2vh}
+.tagline{margin:0 0 10px;color:#cbd5dd;font-size:15px}
+.bigbtn{width:min(86vw,340px);min-height:68px;font-size:24px;border-radius:18px;letter-spacing:.5px}
+.midbtn{width:min(86vw,340px);min-height:52px;font-size:17px}
 .install{background:var(--gold);color:#202d39}#installBtn{display:none}
-#updateBtn{grid-column:1/-1;background:#344b5d}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100svh - 390px));min-width:min(94vw,320px);aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
+.ver{margin-top:auto;font-size:12px;color:#8fa1b0}
+/* Elegir tiempo */
+#timeScreen h2{margin:10px 0 0;color:var(--gold);font-size:24px}
+.sub{margin:0 0 4px;color:#cbd5dd;font-size:14px}
+.timegrid{width:min(92vw,420px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timeBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;background:var(--panel);border:2px solid #ffffff18;box-shadow:0 3px 0 #0003}
+.timeBtn b{font-size:24px;color:#fff}.timeBtn span{font-size:12px;font-weight:600;color:var(--gold)}
+.timeBtn:active{background:#3a5367}
+.timeBtn.wide{grid-column:1/-1;min-height:60px}
+/* Partida */
+#status{font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
+.clockbar{width:min(94vw,520px);display:flex;justify-content:space-between;align-items:center;padding:7px 16px;border-radius:12px;background:var(--panel);border:2px solid transparent;font-weight:750;font-size:16px}
+.clockbar.active{border-color:var(--green);background:#35536a}
+.ctime{font-variant-numeric:tabular-nums;font-size:28px;font-weight:800;min-width:90px;text-align:right}
+.noclock .ctime{display:none}
+.clockbar.low .ctime{color:#ff8a7a}
+.boardwrap{position:relative;width:min(94vw,520px,calc(100svh - 380px));min-width:min(94vw,300px);flex:none}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;box-shadow:0 8px 22px #0004}
+#pauseOverlay{display:none;position:absolute;inset:0;background:#202d39ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:26px;font-weight:800;color:var(--gold);border-radius:3px}
+#pauseOverlay small{font-size:14px;font-weight:600;color:#cbd5dd}
+#pauseOverlay.show{display:flex}
 .square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(30px,10.8vw,66px);line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
 .light{background:var(--cream)}.dark{background:var(--wood)}
 .white-piece{color:#fff;-webkit-text-stroke:.65px #222;text-shadow:1px 2px 2px #333}
 .black-piece{color:#111;text-shadow:1px 1px 1px #eee8}
 .selected{background:#f6e65a!important}.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #287b42aa;border-radius:50%}
-.history-title{font-size:18px;margin:4px 0 0;color:var(--gold)}
-#history{width:min(94vw,520px);background:var(--panel);padding:10px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.6;overflow-wrap:anywhere;min-height:42px;max-height:112px;overflow-y:auto;font-size:14px}
-.small{font-size:12px;color:#cbd5dd;margin:0 0 4px;max-width:520px}
-@media(max-height:720px){main{gap:5px}#board{width:min(92vw,460px,calc(100svh - 320px));min-width:min(92vw,270px)}.controls{gap:6px}button{min-height:40px;padding:8px 10px}#history{max-height:76px}}
+.gamebtns{width:min(94vw,520px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.gamebtns button{font-size:13px;padding:8px 2px}
+.history-title{font-size:16px;margin:2px 0 0;color:var(--gold)}
+#history{width:min(94vw,520px);background:var(--panel);padding:8px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.55;overflow-wrap:anywhere;min-height:40px;max-height:88px;overflow-y:auto;font-size:14px}
+@media(max-height:720px){.boardwrap{width:min(92vw,460px,calc(100svh - 330px));min-width:min(92vw,260px)}#history{max-height:60px}}
 </style>
 </head>
 <body><main>
-<h1>♟ AJEDREZ LOCAL ♟</h1>
-<div id="status">Cargando partida…</div>
-<div class="controls">
-<button onclick="undoMove()" class="secondary">↶ Deshacer</button>
-<button onclick="restart()">⟳ Reiniciar</button>
-<button id="installBtn" class="install">＋ Instalar app</button>
-<button id="updateBtn" class="secondary">↻ Buscar actualizaciones</button>
-</div>
-<div id="board" aria-label="Tablero de ajedrez"></div>
-<h3 class="history-title">Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
-<p class="small">Dos jugadores · Un mismo celular · Toca una pieza y luego su destino.</p>
+
+<!-- PANTALLA DE INICIO -->
+<section id="home" class="screen active">
+ <div class="logo">♞</div>
+ <h1>AJEDREZ LOCAL</h1>
+ <p class="tagline">Dos jugadores · Un mismo celular</p>
+ <button class="bigbtn" id="playBtn">▶ Jugar</button>
+ <button class="midbtn secondary" id="continueBtn" style="display:none">↺ Continuar partida</button>
+ <button id="installBtn" class="midbtn install">＋ Instalar app</button>
+ <button id="updateBtn" class="midbtn dim">↻ Buscar actualizaciones</button>
+ <div class="ver">Versión 8</div>
+</section>
+
+<!-- ELEGIR TIEMPO -->
+<section id="timeScreen" class="screen">
+ <h2>Elige el tiempo</h2>
+ <p class="sub">Tiempo para cada jugador</p>
+ <div class="timegrid" id="timeGrid"></div>
+ <button class="midbtn secondary" id="backBtn">← Volver</button>
+</section>
+
+<!-- PARTIDA -->
+<section id="gameScreen" class="screen">
+ <div id="status">Cargando partida…</div>
+ <div class="clockbar" id="barB"><span>⚫ Negras</span><span class="ctime" id="tB"></span></div>
+ <div class="boardwrap">
+  <div id="board" aria-label="Tablero de ajedrez"></div>
+  <div id="pauseOverlay">⏸ En pausa<small>Toca para seguir</small></div>
+ </div>
+ <div class="clockbar" id="barW"><span>⚪ Blancas</span><span class="ctime" id="tW"></span></div>
+ <div class="gamebtns">
+  <button id="undoBtn" class="secondary">↶ Deshacer</button>
+  <button id="pauseBtn" class="secondary">⏸ Pausa</button>
+  <button id="restartBtn">⟳ Reiniciar</button>
+  <button id="menuBtn" class="dim">☰ Menú</button>
+ </div>
+ <h3 class="history-title">Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
+</section>
+
 </main>
 <script src="./chess.min.js"></script>
 <script>
-if(typeof Chess!=="function"){document.getElementById("status").textContent="Error: no se cargó el motor de ajedrez (chess.min.js). Sube también ese archivo.";throw new Error("Motor chess.min.js no cargado");}
+if(typeof Chess!=="function"){document.querySelector("main").innerHTML='<p style="padding:30px;font-weight:700">Error: no se cargó el motor de ajedrez (chess.min.js). Sube también ese archivo.</p>';throw new Error("Motor chess.min.js no cargado");}
+const $=id=>document.getElementById(id);
 const game=new Chess();
 const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
 let selected=null,possible=[];
@@ -129,8 +185,98 @@ async function playSound(kind){
 document.addEventListener('pointerdown',unlockAudio,{once:true});
 document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
 
+
+// ====== Pantallas ======
+let currentScreen="home";
+function showScreen(name){
+ currentScreen=name;
+ ["home","timeScreen","gameScreen"].forEach(id=>$(id).classList.toggle("active",id===(name==="home"?"home":name==="time"?"timeScreen":"gameScreen")));
+ window.scrollTo&&window.scrollTo(0,0);
+}
+
+// ====== Reloj ======
+let initial=0; // milisegundos por jugador; 0 = sin reloj
+const clock={w:0,b:0,running:false,last:0,started:false,flag:null,paused:false};
+let flagHandled=false,wl=null;
+async function wakeLock(on){
+ try{
+  if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}
+  else if(!on&&wl){const w=wl;wl=null;await w.release();}
+ }catch(e){}
+}
+function tick(){
+ if(!clock.running)return;
+ const now=Date.now(),side=game.turn();
+ clock[side]-=now-clock.last;clock.last=now;
+ if(clock[side]<=0){clock[side]=0;clock.flag=side;clock.running=false;}
+}
+function refreshRunning(){
+ const should=initial>0&&clock.started&&!clock.paused&&!clock.flag&&!game.game_over();
+ if(should&&!clock.running)clock.last=Date.now();
+ clock.running=should;
+ wakeLock(should);
+}
+function fmt(ms){
+ ms=Math.max(0,ms);
+ if(ms<10000)return (ms/1000).toFixed(1);
+ const s=Math.ceil(ms/1000),m=Math.floor(s/60);
+ return m+":"+String(s%60).padStart(2,"0");
+}
+function updateClocks(){
+ const hasClock=initial>0,over=game.game_over()||!!clock.flag;
+ $("gameScreen").classList.toggle("noclock",!hasClock);
+ $("tW").textContent=hasClock?fmt(clock.w):"";
+ $("tB").textContent=hasClock?fmt(clock.b):"";
+ $("barW").classList.toggle("active",!over&&game.turn()==="w");
+ $("barB").classList.toggle("active",!over&&game.turn()==="b");
+ $("barW").classList.toggle("low",hasClock&&clock.w<20000);
+ $("barB").classList.toggle("low",hasClock&&clock.b<20000);
+}
+function checkFlag(){
+ if(clock.flag&&!flagHandled){flagHandled=true;playSound("mate");afterChange();}
+}
+
+// ====== Guardado automático ======
+const SAVE_KEY="ajedrez-local-partida-v1";
+function save(){
+ try{
+  if(!game.history().length){localStorage.removeItem(SAVE_KEY);return;}
+  tick();
+  localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,moves:game.history(),initial:initial,w:clock.w,b:clock.b,started:clock.started,flag:clock.flag}));
+ }catch(e){}
+}
+function readSave(){
+ try{
+  const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(!d||d.v!==1||!Array.isArray(d.moves)||!d.moves.length||d.flag)return null;
+  const g=new Chess();
+  for(const m of d.moves){if(!g.move(m))return null;}
+  if(g.game_over())return null;
+  return d;
+ }catch(e){return null;}
+}
+function refreshHome(){$("continueBtn").style.display=readSave()?"":"none";}
+
+// ====== Partida ======
+function newGame(min){
+ initial=min*60000;
+ game.reset();selected=null;possible=[];
+ Object.assign(clock,{w:initial,b:initial,running:false,last:0,started:false,flag:null,paused:false});
+ flagHandled=false;
+ showScreen("game");afterChange();
+}
+function continueGame(){
+ const d=readSave();if(!d)return;
+ game.reset();d.moves.forEach(m=>game.move(m));
+ initial=d.initial||0;selected=null;possible=[];
+ Object.assign(clock,{w:d.w,b:d.b,running:false,last:0,started:initial>0,flag:null,paused:initial>0});
+ flagHandled=false;
+ showScreen("game");afterChange();
+}
+function afterChange(){refreshRunning();render();save();}
+
 function render(){
- const board=document.getElementById("board");board.innerHTML="";
+ const board=$("board");board.innerHTML="";
  const pos=game.board();
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
   const name="abcdefgh"[c]+(8-r),sq=document.createElement("div");
@@ -142,10 +288,17 @@ function render(){
   if(p){sq.textContent=symbols[p.color+p.type];sq.classList.add(p.color==="w"?"white-piece":"black-piece");}
   sq.addEventListener("click",()=>clickSquare(name));board.appendChild(sq);
  }
- updateStatus();updateHistory();
+ updateStatus();updateHistory();updateClocks();
+ const canPause=initial>0&&clock.started&&!clock.flag&&!game.game_over();
+ $("pauseBtn").style.display=initial>0?"":"none";
+ $("pauseBtn").disabled=!canPause;
+ $("pauseBtn").textContent=clock.paused?"▶ Seguir":"⏸ Pausa";
+ $("pauseOverlay").classList.toggle("show",clock.paused&&canPause);
+ $("undoBtn").disabled=!!clock.flag;
 }
 function clickSquare(square){
- if(game.game_over())return;
+ tick();checkFlag();
+ if(game.game_over()||clock.flag||clock.paused)return;
  const piece=game.get(square);
  if(selected){
   const move=possible.find(m=>m.to===square);
@@ -155,10 +308,13 @@ function clickSquare(square){
     const answer=prompt("Promoción: q dama, r torre, b alfil, n caballo","q");
     promotion=(answer||"q").toLowerCase();
     if(!["q","r","b","n"].includes(promotion))return;
+    tick();checkFlag();if(clock.flag)return;
    }
    const played=game.move({from:selected,to:square,promotion});
-   selected=null;possible=[];render();
-   if(!played)return;
+   selected=null;possible=[];
+   if(!played){render();return;}
+   if(initial>0&&!clock.started)clock.started=true;
+   afterChange();
    // El sonido se reproduce después de dibujar el tablero y sin esperar, para que nunca bloquee el juego.
    if(game.in_checkmate())playSound("mate");
    else if(game.in_check())playSound("check");
@@ -172,20 +328,75 @@ function clickSquare(square){
  render();
 }
 function updateStatus(){
- const s=document.getElementById("status");
- if(game.in_checkmate())s.textContent="♛ ¡JAQUE MATE! Ganaron las "+(game.turn()==="w"?"NEGRAS":"BLANCAS");
+ const s=$("status");
+ if(clock.flag)s.textContent="⏱ ¡Se acabó el tiempo! Ganaron las "+(clock.flag==="w"?"NEGRAS":"BLANCAS");
+ else if(game.in_checkmate())s.textContent="♛ ¡JAQUE MATE! Ganaron las "+(game.turn()==="w"?"NEGRAS":"BLANCAS");
  else if(game.in_stalemate())s.textContent="EMPATE POR AHOGADO";
  else if(game.in_draw())s.textContent="PARTIDA EMPATADA";
+ else if(clock.paused)s.textContent="⏸ Partida en pausa";
  else s.textContent=(game.turn()==="w"?"⚪ Blancas":"⚫ Negras")+" juegan"+(game.in_check()?" — ¡JAQUE!":"");
 }
 function updateHistory(){
  const h=game.history();let out="";
  for(let i=0;i<h.length;i+=2)out+=(Math.floor(i/2)+1)+". "+h[i]+" "+(h[i+1]||"")+"  ";
- document.getElementById("history").textContent=out||"Todavía no hay movimientos.";
+ const el=$("history");el.textContent=out||"Todavía no hay movimientos.";
+ el.scrollTop=el.scrollHeight;
 }
-function undoMove(){game.undo();selected=null;possible=[];render()}
-function restart(){game.reset();selected=null;possible=[];render()}
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function undoMove(){
+ if(clock.flag)return;
+ tick();checkFlag();if(clock.flag)return;
+ if(!game.history().length)return;
+ game.undo();
+ if(!game.history().length&&initial>0){clock.started=false;clock.w=clock.b=initial;clock.paused=false;}
+ selected=null;possible=[];afterChange();
+}
+function togglePause(){
+ if(!(initial>0&&clock.started)||clock.flag||game.game_over())return;
+ tick();checkFlag();if(clock.flag)return;
+ clock.paused=!clock.paused;afterChange();
+}
+function restart(){
+ if(game.history().length&&!game.game_over()&&!clock.flag&&!confirm("¿Reiniciar la partida con el mismo tiempo?"))return;
+ newGame(initial/60000);
+}
+function goMenu(){
+ tick();checkFlag();
+ if(initial>0&&clock.started&&!clock.flag&&!game.game_over())clock.paused=true;
+ refreshRunning();save();
+ refreshHome();showScreen("home");
+}
+
+// ====== Botones y pantalla de tiempo ======
+const TIMES=[[0,"Sin reloj","Jugar libre",true],[1,"1 min","Bala"],[3,"3 min","Blitz"],[5,"5 min","Blitz"],[10,"10 min","Rápida"],[15,"15 min","Rápida"],[30,"30 min","Clásica"]];
+TIMES.forEach(([min,label,sub,wide])=>{
+ const b=document.createElement("button");
+ b.className="timeBtn"+(wide?" wide":"");
+ b.innerHTML="<b>"+label+"</b><span>"+sub+"</span>";
+ b.addEventListener("click",()=>{
+  if(readSave()&&!confirm("Hay una partida guardada. ¿Empezar una nueva y borrarla?"))return;
+  newGame(min);
+ });
+ $("timeGrid").appendChild(b);
+});
+$("playBtn").addEventListener("click",()=>showScreen("time"));
+$("backBtn").addEventListener("click",()=>{refreshHome();showScreen("home");});
+$("continueBtn").addEventListener("click",continueGame);
+$("undoBtn").addEventListener("click",undoMove);
+$("pauseBtn").addEventListener("click",togglePause);
+$("pauseOverlay").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",restart);
+$("menuBtn").addEventListener("click",goMenu);
+
+setInterval(()=>{
+ if(currentScreen!=="game")return;
+ tick();checkFlag();updateClocks();
+},100);
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="hidden"){tick();checkFlag();save();}
+ else if(currentScreen==="game"){tick();checkFlag();refreshRunning();updateClocks();}
+});
+window.addEventListener("pagehide",()=>{tick();save();});
+
 let installPrompt;
 let reloadingForUpdate=false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});
@@ -218,6 +429,6 @@ async function checkForUpdates(){
 document.getElementById('updateBtn').addEventListener('click',checkForUpdates);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").style.display="inline-block"});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById("installBtn").style.display="none"});
-render();
+refreshHome();
 </script>
 </body></html>

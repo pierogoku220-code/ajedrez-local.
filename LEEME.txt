@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – VERSIÓN 7
+AJEDREZ LOCAL – VERSIÓN 8
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -23,3 +23,13 @@ V6.3: corregida la carga del motor chess.js. Se carga desde CDNJS (requiere Inte
 
 V7: el motor de ajedrez NO funcionaba porque chess.min.js era solo un archivo vacío de 85 bytes (un comentario). Ahora chess.min.js es un motor completo propio (reglas completas: enroque, al paso, promoción, jaque, mate, ahogado, tablas por repetición, 50 movimientos y material insuficiente). Ya no necesita Internet ni CDN y funciona sin conexión.
 IMPORTANTE: al actualizar en GitHub sube TODOS estos archivos: index.html, sw.js y chess.min.js (reemplazando los anteriores). Después abre la página en Chrome con Internet, recárgala, y cierra y vuelve a abrir la app instalada. La caché cambió a v7 para descartar el chess.min.js viejo.
+
+
+V8: NUEVA INTERFAZ
+- Pantalla de inicio con el botón "Jugar". Al tocarlo eliges el tiempo por jugador: Sin reloj, 1, 3, 5, 10, 15 o 30 minutos.
+- Reloj de ajedrez: arranca cuando las blancas hacen su primera jugada. Hay botón de Pausa (el tablero se oculta mientras está en pausa). Si se acaba el tiempo, gana el rival.
+- Guardado automático: la partida se guarda sola en cada jugada. Si cierras la app, en la pantalla de inicio aparece "Continuar partida" (con el reloj en pausa).
+- Botones de la partida: Deshacer, Pausa, Reiniciar (mismo tiempo) y Menú.
+- Los botones "Instalar app" y "Buscar actualizaciones" ahora están en la pantalla de inicio.
+
+AL ACTUALIZAR EN GITHUB sube index.html y sw.js (reemplazando los anteriores). chess.min.js no cambió.
