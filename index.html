@@ -9,33 +9,46 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Ajedrez Local</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:#202d39;color:#fff;font-family:system-ui,Arial,sans-serif;text-align:center;min-height:100vh}
-main{width:min(100%,560px);margin:auto;padding:10px 0 20px}h1{font-size:25px;margin:8px 0;color:#f0d9b5}
-#status{font-weight:700;margin:12px 0;min-height:24px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,520px);margin:auto;border:3px solid #111;touch-action:manipulation}
-.square{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(29px,10vw,58px);user-select:none;-webkit-tap-highlight-color:transparent}
-.light{background:#f0d9b5}.dark{background:#b58863}.white-piece{color:#fff;text-shadow:1px 2px 2px #333}.black-piece{color:#171717;text-shadow:1px 1px 1px #aaa}
-.selected{background:#f6e65a!important}.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:5px solid #287b42aa;border-radius:50%}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
-button{background:#78a65a;color:#fff;border:0;padding:13px 17px;border-radius:10px;font-size:16px;font-weight:700;min-height:48px}
-button.secondary{background:#526474}#history{background:#30404e;padding:12px;border-radius:9px;text-align:left;line-height:1.8;overflow-wrap:anywhere;min-height:42px}
-.small{font-size:13px;color:#d6dde3}.install{background:#d6a84b;color:#202d39}#installBtn{display:none}
+:root{color-scheme:dark;--bg:#202d39;--panel:#2d4050;--cream:#f0d9b5;--wood:#c3a184;--gold:#e8c995;--green:#78a65a}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;padding:calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;min-height:100svh}
+main{width:min(100%,560px);margin:0 auto;padding:4px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+h1{font-size:clamp(21px,5.5vw,29px);line-height:1.15;margin:4px 0 0;color:var(--gold);letter-spacing:.4px}
+#status{font-weight:750;font-size:clamp(14px,3.8vw,17px);margin:0;min-height:32px;padding:6px 16px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
+.controls{width:min(94vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto 2px}
+button{appearance:none;background:var(--green);color:#fff;border:0;padding:10px 12px;border-radius:13px;font-size:15px;font-weight:750;min-height:44px;box-shadow:0 3px 0 #0002;touch-action:manipulation}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 #0002}
+button:disabled{opacity:.7}
+button.secondary{background:#526879}
+.install{background:var(--gold);color:#202d39}#installBtn{display:none}
+#updateBtn{grid-column:1/-1;background:#344b5d}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(94vw,520px,calc(100svh - 390px));min-width:min(94vw,320px);aspect-ratio:1/1;height:auto;margin:0 auto;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;flex:none;box-shadow:0 8px 22px #0004}
+.square{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;font-family:"DejaVu Sans","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:clamp(30px,10.8vw,66px);line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
+.light{background:var(--cream)}.dark{background:var(--wood)}
+.white-piece{color:#fff;-webkit-text-stroke:.65px #222;text-shadow:1px 2px 2px #333}
+.black-piece{color:#111;text-shadow:1px 1px 1px #eee8}
+.selected{background:#f6e65a!important}.target:after{content:"";width:24%;height:24%;background:#287b42aa;border-radius:50%;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #287b42aa;border-radius:50%}
+.history-title{font-size:18px;margin:4px 0 0;color:var(--gold)}
+#history{width:min(94vw,520px);background:var(--panel);padding:10px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.6;overflow-wrap:anywhere;min-height:42px;max-height:112px;overflow-y:auto;font-size:14px}
+.small{font-size:12px;color:#cbd5dd;margin:0 0 4px;max-width:520px}
+@media(max-height:720px){main{gap:5px}#board{width:min(92vw,460px,calc(100svh - 320px));min-width:min(92vw,270px)}.controls{gap:6px}button{min-height:40px;padding:8px 10px}#history{max-height:76px}}
 </style>
 </head>
 <body><main>
 <h1>♟ AJEDREZ LOCAL ♟</h1>
 <div id="status">Cargando partida…</div>
-<div id="board" aria-label="Tablero de ajedrez"></div>
 <div class="controls">
 <button onclick="undoMove()" class="secondary">↶ Deshacer</button>
 <button onclick="restart()">⟳ Reiniciar</button>
 <button id="installBtn" class="install">＋ Instalar app</button>
 <button id="updateBtn" class="secondary">↻ Buscar actualizaciones</button>
 </div>
-<h3>Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
+<div id="board" aria-label="Tablero de ajedrez"></div>
+<h3 class="history-title">Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
 <p class="small">Dos jugadores · Un mismo celular · Toca una pieza y luego su destino.</p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="./chess.min.js"></script>
 <script>
 const game=new Chess();
 const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
