@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – ACTUALIZACIÓN DE SONIDO (VERSIÓN 4)
+AJEDREZ LOCAL – VERSIÓN 7
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -19,3 +19,7 @@ No hace falta reinstalar la aplicación. El sonido se genera en el navegador y n
 
 
 V6.3: corregida la carga del motor chess.js. Se carga desde CDNJS (requiere Internet al abrir el juego). No uses el chess.min.js antiguo de 85 bytes; ya no se referencia.
+
+
+V7: el motor de ajedrez NO funcionaba porque chess.min.js era solo un archivo vacío de 85 bytes (un comentario). Ahora chess.min.js es un motor completo propio (reglas completas: enroque, al paso, promoción, jaque, mate, ahogado, tablas por repetición, 50 movimientos y material insuficiente). Ya no necesita Internet ni CDN y funciona sin conexión.
+IMPORTANTE: al actualizar en GitHub sube TODOS estos archivos: index.html, sw.js y chess.min.js (reemplazando los anteriores). Después abre la página en Chrome con Internet, recárgala, y cierra y vuelve a abrir la app instalada. La caché cambió a v7 para descartar el chess.min.js viejo.

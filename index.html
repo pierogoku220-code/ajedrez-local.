@@ -50,6 +50,7 @@ button.secondary{background:#526879}
 </main>
 <script src="./chess.min.js"></script>
 <script>
+if(typeof Chess!=="function"){document.getElementById("status").textContent="Error: no se cargó el motor de ajedrez (chess.min.js). Sube también ese archivo.";throw new Error("Motor chess.min.js no cargado");}
 const game=new Chess();
 const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
 let selected=null,possible=[];
@@ -143,7 +144,7 @@ function render(){
  }
  updateStatus();updateHistory();
 }
-async function clickSquare(square){
+function clickSquare(square){
  if(game.game_over())return;
  const piece=game.get(square);
  if(selected){
@@ -156,11 +157,14 @@ async function clickSquare(square){
     if(!["q","r","b","n"].includes(promotion))return;
    }
    const played=game.move({from:selected,to:square,promotion});
-   if(game.in_checkmate())await playSound("mate");
-   else if(game.in_check())await playSound("check");
-   else if(played&&played.captured)await playSound("capture");
-   else await playSound("move");
-   selected=null;possible=[];render();return;
+   selected=null;possible=[];render();
+   if(!played)return;
+   // El sonido se reproduce después de dibujar el tablero y sin esperar, para que nunca bloquee el juego.
+   if(game.in_checkmate())playSound("mate");
+   else if(game.in_check())playSound("check");
+   else if(played.captured)playSound("capture");
+   else playSound("move");
+   return;
   }
  }
  if(piece&&piece.color===game.turn()){selected=square;possible=game.moves({square,verbose:true});}
