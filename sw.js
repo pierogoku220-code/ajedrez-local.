@@ -1,4 +1,4 @@
-const CACHE="ajedrez-local-v9";
+const CACHE="ajedrez-local-v11";
 const FILES=["./","./index.html","./chess.min.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(FILES.map(async f=>{try{await cache.add(f);}catch(e){}}));})());

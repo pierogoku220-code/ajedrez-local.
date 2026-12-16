@@ -64,7 +64,7 @@ button.dim{background:#344b5d}
 .noclock .ctime{display:none}
 .clockbar.low .ctime{color:#ff8a7a}
 .boardwrap{order:3;position:relative;width:min(94vw,520px,calc(100svh - 400px));min-width:min(94vw,290px);flex:none}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;box-shadow:0 8px 22px #0004}
+#board,#pzBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;box-shadow:0 8px 22px #0004}
 #pauseOverlay{display:none;position:absolute;inset:0;background:#202d39ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:26px;font-weight:800;color:var(--gold);border-radius:3px;z-index:5}
 #pauseOverlay small{font-size:14px;font-weight:600;color:#cbd5dd}
 #pauseOverlay.show{display:flex}
@@ -81,6 +81,38 @@ button.dim{background:#344b5d}
 .history-title{order:6;font-size:16px;margin:2px 0 0;color:var(--gold)}
 #history{order:7;width:min(94vw,520px);background:var(--panel);padding:8px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.55;overflow-wrap:anywhere;min-height:40px;max-height:70px;overflow-y:auto;font-size:14px}
 @media(max-height:720px){.boardwrap{width:min(92vw,460px,calc(100svh - 340px));min-width:min(92vw,260px)}#history{max-height:50px}}
+
+/* Puzles */
+.secico{width:30px;height:30px;stroke-width:4;margin-right:8px;flex:none}
+.pzprog{width:min(92vw,520px);background:var(--panel);border-radius:12px;padding:10px 14px;text-align:left;font-weight:750;font-size:15px}
+.pzbar{height:10px;background:#1b2630;border-radius:6px;overflow:hidden;margin-top:7px}
+.pzbar>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.pzsec{width:min(92vw,520px);background:var(--panel);border-radius:14px;padding:12px 14px;text-align:left}
+.pzsec h3{margin:0;font-size:18px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.pzsec h3 span{display:flex;align-items:center}.pzsec h3 em{font-style:normal;font-size:14px;color:#cbd5dd}
+.pzsec p{margin:7px 0 10px;color:#cbd5dd;font-size:14px;line-height:1.4}
+.pzdots{display:flex;gap:8px;flex-wrap:wrap}
+.pzdot{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:#3b556a;font-size:17px}
+.pzdot.done{background:var(--green)}
+.pzdot.next{outline:3px solid var(--gold);outline-offset:1px}
+#puzzleScreen{gap:8px}
+.pztop{width:min(94vw,520px);display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:800;font-size:15px}
+.pztask{width:min(94vw,520px);background:var(--panel);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;line-height:1.35;text-align:left}
+.pztask small{display:block;margin-top:5px;font-size:13px;font-weight:700;color:var(--gold)}
+.pzboardwrap{position:relative;width:min(94vw,520px,calc(100svh - 370px));min-width:min(94vw,290px);flex:none}
+.pzmsg{width:min(94vw,520px);min-height:64px;border-radius:14px;padding:10px 14px;text-align:left;font-size:15px;line-height:1.4;background:#2d4050;display:flex;align-items:center;font-weight:600}
+.pzmsg.ok{background:#2f6b3a}.pzmsg.bad{background:#7a2e2e}
+.pzbtns{width:min(94vw,520px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.pzbtns button{font-size:14px;padding:8px 2px}
+.starc,.staro{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1px #0005)}
+.starc{width:64%;height:64%;z-index:1;animation:twinkle 1.6s ease-in-out infinite}
+.staro{width:36%;height:36%;top:1px;right:1px;z-index:3}
+@keyframes twinkle{50%{transform:scale(.88)}}
+.hintsq{box-shadow:inset 0 0 0 5px #4ec9ff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 5px #4ec9ff44}}
+.wrongsq{background:#e55a5a!important}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 </style>
 </head>
 <body><main>
@@ -135,10 +167,11 @@ button.dim{background:#344b5d}
  <h1>AJEDREZ LOCAL</h1>
  <p class="tagline">Dos jugadores o contra la computadora</p>
  <button class="bigbtn" id="playBtn">▶ Jugar</button>
+ <button class="midbtn" id="puzzlesBtn" style="background:#b98a3e">🧩 Puzles para aprender</button>
  <button class="midbtn secondary" id="continueBtn" style="display:none">↺ Continuar partida</button>
  <button id="installBtn" class="midbtn install">＋ Instalar app</button>
  <button id="updateBtn" class="midbtn dim">↻ Buscar actualizaciones</button>
- <div class="ver">Versión 9</div>
+ <div class="ver">Versión 11</div>
 </section>
 
 <!-- ELEGIR MODO -->
@@ -154,6 +187,7 @@ button.dim{background:#344b5d}
  <h2>Contra la computadora</h2>
  <p class="sub">Dificultad</p>
  <div class="chips" id="levelChips"><button data-v="easy">Fácil</button><button data-v="medium">Medio</button><button data-v="hard">Difícil</button></div>
+ <p class="sub" id="levelDesc" style="min-height:20px"></p>
  <p class="sub">Tu color</p>
  <div class="chips" id="colorChips"><button data-v="w">⚪ Blancas</button><button data-v="b">⚫ Negras</button><button data-v="r">🎲 Azar</button></div>
  <button class="bigbtn" id="cpuNextBtn" style="margin-top:10px">Siguiente →</button>
@@ -184,6 +218,30 @@ button.dim{background:#344b5d}
   <button id="menuBtn" class="dim">☰ Menú</button>
  </div>
  <h3 class="history-title">Movimientos</h3><div id="history">Todavía no hay movimientos.</div>
+</section>
+
+<!-- LISTA DE PUZLES -->
+<section id="puzListScreen" class="screen">
+ <h2>🧩 Puzles</h2>
+ <p class="sub">Aprende cómo se mueve cada pieza</p>
+ <div class="pzprog"><div id="pzProgText"></div><div class="pzbar"><i id="pzProgBar"></i></div></div>
+ <div id="pzSections" style="display:contents"></div>
+ <button class="midbtn secondary" id="pzListBack">← Inicio</button>
+ <button class="dim" id="pzReset" style="font-size:13px;min-height:38px">Borrar mi progreso</button>
+</section>
+
+<!-- PUZLE -->
+<section id="puzzleScreen" class="screen">
+ <div class="pztop"><span id="pzTitle"></span><span id="pzCount"></span></div>
+ <div class="pztask" id="pzTask"></div>
+ <div class="pzboardwrap" id="pzWrap"><div id="pzBoard" aria-label="Tablero del puzle"></div></div>
+ <div class="pzmsg" id="pzMsg"></div>
+ <button class="midbtn" id="pzNextBtn" style="display:none">Siguiente →</button>
+ <div class="pzbtns">
+  <button id="pzHintBtn" class="secondary">💡 Pista</button>
+  <button id="pzRetryBtn" class="secondary">↺ Reintentar</button>
+  <button id="pzListBtn" class="dim">☰ Lista</button>
+ </div>
 </section>
 
 </main>
@@ -262,6 +320,13 @@ async function playSound(kind){
    tone(659.25,0.21,0.27,'triangle',0.44);
    tone(783.99,0.42,0.30,'triangle',0.47);
    tone(1046.5,0.65,0.60,'triangle',0.52);
+  }else if(kind==='ok'){
+   tone(659.25,0,0.14,'triangle',0.42);
+   tone(880,0.12,0.14,'triangle',0.44);
+   tone(1174.7,0.24,0.34,'triangle',0.46);
+  }else if(kind==='wrong'){
+   tone(196,0,0.16,'square',0.26,150);
+   tone(147,0.15,0.26,'square',0.26,105);
   }
  }catch(e){/* El juego sigue funcionando aunque el dispositivo bloquee el audio. */}
 }
@@ -273,13 +338,14 @@ document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
 // ====== Configuración de la partida ======
 const setup={mode:"two",level:"medium",choice:"w",human:"w"};
 const LEVEL_NAMES={easy:"Fácil",medium:"Medio",hard:"Difícil"};
-const LEVEL_MS={easy:300,medium:900,hard:2000};
+const LEVEL_MS={easy:250,medium:400,hard:800};
+const LEVEL_DESC={easy:"Ideal para aprender: comete muchos errores.",medium:"Para jugar relajado: a veces se le escapan jugadas.",hard:"Juega bien, pero también puede equivocarse."};
 function cpuColor(){return setup.human==="w"?"b":"w";}
 function isCpu(){return setup.mode==="cpu";}
 
 // ====== Pantallas ======
 let currentScreen="home";
-const SCREEN_IDS={home:"home",mode:"modeScreen",cpu:"cpuScreen",time:"timeScreen",game:"gameScreen"};
+const SCREEN_IDS={home:"home",mode:"modeScreen",cpu:"cpuScreen",time:"timeScreen",game:"gameScreen",puzList:"puzListScreen",puzzle:"puzzleScreen"};
 let timeBack="mode";
 function showScreen(name){
  currentScreen=name;
@@ -598,13 +664,13 @@ TIMES.forEach(([min,label,sub,wide])=>{
  });
  $("timeGrid").appendChild(b);
 });
-function wireChips(containerId,key){
+function wireChips(containerId,key,cb){
  const box=$(containerId);
- function paint(){Array.from(box.children).forEach(b=>b.classList.toggle("sel",b.dataset.v===setup[key]));}
+ function paint(){Array.from(box.children).forEach(b=>b.classList.toggle("sel",b.dataset.v===setup[key]));if(cb)cb();}
  Array.from(box.children).forEach(b=>b.addEventListener("click",()=>{setup[key]=b.dataset.v;paint();}));
  paint();
 }
-wireChips("levelChips","level");
+wireChips("levelChips","level",()=>{$("levelDesc").textContent=LEVEL_DESC[setup.level]||"";});
 wireChips("colorChips","choice");
 function goTime(){
  $("timeSub").textContent=isCpu()?"Contra la computadora · "+LEVEL_NAMES[setup.level]:"Tiempo para cada jugador";
@@ -634,6 +700,282 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>{tick();save();});
 
+const SECTIONS=[
+ {id:"peon",icon:"p",title:"El peón",desc:"Avanza hacia delante, pero captura en diagonal. Si llega al final del tablero, se corona."},
+ {id:"torre",icon:"r",title:"La torre",desc:"Se mueve en línea recta, horizontal o vertical, todas las casillas que quiera. No puede saltar sobre otras piezas."},
+ {id:"alfil",icon:"b",title:"El alfil",desc:"Se mueve en diagonal. Siempre se queda en casillas del mismo color."},
+ {id:"dama",icon:"q",title:"La dama",desc:"La pieza más poderosa: se mueve como una torre y como un alfil a la vez."},
+ {id:"caballo",icon:"n",title:"El caballo",desc:"Se mueve en forma de L y es la única pieza que puede saltar sobre las demás."},
+ {id:"rey",icon:"k",title:"El rey",desc:"Se mueve una casilla en cualquier dirección. Si lo atacan (jaque), hay que protegerlo."},
+ {id:"enroque",icon:"r",title:"El enroque",desc:"Una jugada especial: el rey se mueve dos casillas hacia una torre y la torre salta al otro lado."},
+ {id:"alpaso",icon:"p",title:"Captura al paso",desc:"Un peón puede capturar a otro que acaba de avanzar dos casillas, como si solo hubiera avanzado una."},
+ {id:"mate",icon:"q",title:"Jaque mate en 1",desc:"Encuentra la jugada que ataca al rey sin que pueda escapar."}
+];
+const PUZZLES=[
+ // ===== PEÓN =====
+ {sec:"peon",kind:"stars",title:"Un paso adelante",task:"Mueve el peón hasta la estrella.",fen:"8/8/8/8/8/8/4P3/8 w - - 0 1",stars:["e3"],limit:1,
+  hint:"El peón avanza una casilla hacia delante.",learn:"El peón avanza una casilla hacia delante y nunca retrocede."},
+ {sec:"peon",kind:"stars",title:"Primer movimiento",task:"Llega a la estrella con el peón.",fen:"8/8/8/8/8/8/3P4/8 w - - 0 1",stars:["d4"],limit:1,
+  hint:"Es el primer movimiento de este peón: puede avanzar dos casillas.",learn:"En su primer movimiento, un peón puede avanzar una o dos casillas."},
+ {sec:"peon",kind:"stars",title:"Captura en diagonal",task:"Captura la pieza de la estrella con tu peón.",fen:"8/8/8/3pp3/4P3/8/8/8 w - - 0 1",stars:["d5"],limit:1,
+  hint:"El peón no puede capturar de frente. Mira la diagonal.",learn:"Los peones capturan en diagonal, nunca de frente. El peón negro de e5 lo bloquea, pero puedes capturar el de d5."},
+ {sec:"peon",kind:"stars",title:"¡Coronación!",task:"Lleva el peón a la última fila.",fen:"8/P7/8/8/8/8/8/8 w - - 0 1",stars:["a8"],limit:1,
+  hint:"Solo le falta una casilla.",learn:"Al llegar a la última fila, el peón se convierte en otra pieza (casi siempre una dama). Aquí se corona dama automáticamente."},
+ // ===== TORRE =====
+ {sec:"torre",kind:"stars",title:"Línea recta",task:"Mueve la torre hasta la estrella.",fen:"8/8/8/8/3R4/8/8/8 w - - 0 1",stars:["d8"],limit:1,
+  hint:"Sube por la columna d.",learn:"La torre se mueve en línea recta, tantas casillas como quiera."},
+ {sec:"torre",kind:"stars",title:"Sin diagonales",task:"Llega a la estrella en 2 jugadas.",fen:"8/8/8/8/8/8/8/R7 w - - 0 1",stars:["h8"],limit:2,
+  hint:"La torre no va en diagonal. Primero sube y luego ve a la derecha.",learn:"La torre no se mueve en diagonal. Para llegar a una esquina opuesta necesita 2 movimientos rectos."},
+ {sec:"torre",kind:"stars",title:"No puede saltar",task:"Llega a la estrella en 3 jugadas. ¡Tu peón estorba!",fen:"8/8/8/8/P7/8/8/R7 w - - 0 1",stars:["a8"],limit:3,mover:"a1",
+  hint:"Muévete de lado, sube por otra columna y vuelve a la columna a.",learn:"La torre no puede saltar sobre otras piezas, ni siquiera las tuyas. Hay que rodearlas."},
+ {sec:"torre",kind:"stars",title:"Come peones",task:"Captura los tres peones en 3 jugadas.",fen:"8/3p2p1/8/8/3R4/8/6p1/8 w - - 0 1",stars:["d7","g7","g2"],limit:3,
+  hint:"Empieza por el peón de la columna d, luego sigue por la fila 7.",learn:"La torre captura en el mismo camino en el que se mueve: encadena capturas en línea recta."},
+ // ===== ALFIL =====
+ {sec:"alfil",kind:"stars",title:"Diagonal larga",task:"Mueve el alfil hasta la estrella.",fen:"8/8/8/8/8/8/8/2B5 w - - 0 1",stars:["h6"],limit:1,
+  hint:"Sube en diagonal hacia la derecha.",learn:"El alfil se mueve en diagonal, tantas casillas como quiera."},
+ {sec:"alfil",kind:"stars",title:"Dos diagonales",task:"Llega a la estrella en 2 jugadas.",fen:"8/8/8/8/8/8/8/2B5 w - - 0 1",stars:["e7"],limit:2,
+  hint:"Primero ve a g5. Desde allí, e7 queda en diagonal.",learn:"Combinando diagonales el alfil llega a muchas casillas, pero siempre del mismo color que la casilla donde empezó."},
+ {sec:"alfil",kind:"stars",title:"Caza de peones",task:"Captura los dos peones en 2 jugadas.",fen:"8/6p1/8/8/3B4/8/1p6/8 w - - 0 1",stars:["g7","b2"],limit:2,
+  hint:"Captura primero el peón de g7. Desde allí mira la otra diagonal.",learn:"El alfil captura en diagonal. Cada alfil solo puede capturar piezas que están en casillas de su mismo color."},
+ // ===== DAMA =====
+ {sec:"dama",kind:"stars",title:"Torre y alfil",task:"Mueve la dama hasta la estrella.",fen:"8/8/8/8/8/8/8/3Q4 w - - 0 1",stars:["h5"],limit:1,
+  hint:"Sube en diagonal hacia la derecha.",learn:"La dama se mueve como una torre y como un alfil: en línea recta y en diagonal."},
+ {sec:"dama",kind:"stars",title:"Las tres estrellas",task:"Recoge las 3 estrellas en 3 jugadas.",fen:"8/8/8/8/8/8/8/Q7 w - - 0 1",stars:["a8","h8","h1"],limit:3,
+  hint:"Cada jugada debe terminar en una estrella distinta.",learn:"Con tanto alcance, la dama llega a casi cualquier casilla en una o dos jugadas."},
+ {sec:"dama",kind:"stars",title:"Captura triple",task:"Captura los tres peones en 3 jugadas.",fen:"8/3p2p1/8/8/3Q2p1/8/8/8 w - - 0 1",stars:["d7","g7","g4"],limit:3,
+  hint:"Empieza por la columna d, luego muévete por la fila 7.",learn:"La dama captura en cualquier dirección: filas, columnas y diagonales."},
+ // ===== CABALLO =====
+ {sec:"caballo",kind:"stars",title:"La L",task:"Mueve el caballo hasta la estrella.",fen:"8/8/8/8/8/8/8/1N6 w - - 0 1",stars:["c3"],limit:1,
+  hint:"Dos casillas hacia arriba y una a la derecha.",learn:"El caballo se mueve en L: dos casillas en una dirección y una en perpendicular."},
+ {sec:"caballo",kind:"stars",title:"¡Salta!",task:"Lleva el caballo a la estrella saltando sobre tus peones.",fen:"8/8/8/8/8/8/5PPP/6N1 w - - 0 1",stars:["f3"],limit:1,mover:"g1",
+  hint:"El caballo puede saltar por encima de los peones.",learn:"El caballo es la única pieza que salta sobre las demás, ya sean tuyas o del rival."},
+ {sec:"caballo",kind:"stars",title:"Dos saltos",task:"Llega a la estrella en 2 jugadas.",fen:"8/8/8/8/8/8/8/1N6 w - - 0 1",stars:["e4"],limit:2,
+  hint:"Pasa primero por c3 (o por d2).",learn:"Cada salto del caballo cambia el color de su casilla. Por eso a veces necesita varios saltos."},
+ {sec:"caballo",kind:"stars",title:"Salto a salto",task:"Captura las tres piezas en 3 jugadas.",fen:"2b5/r7/8/1p6/3N4/8/8/8 w - - 0 1",stars:["b5","a7","c8"],limit:3,
+  hint:"Empieza por el peón de b5.",learn:"El caballo captura la pieza de la casilla donde aterriza. ¡Encadena los saltos!"},
+ // ===== REY =====
+ {sec:"rey",kind:"stars",title:"Una casilla",task:"Mueve el rey hasta la estrella.",fen:"8/8/8/8/8/8/8/4K3 w - - 0 1",stars:["f2"],limit:1,
+  hint:"Una casilla en diagonal.",learn:"El rey se mueve una sola casilla en cualquier dirección."},
+ {sec:"rey",kind:"stars",title:"Paso a paso",task:"Lleva el rey a la estrella en 3 jugadas.",fen:"8/8/8/8/8/8/8/K7 w - - 0 1",stars:["d4"],limit:3,
+  hint:"Avanza en diagonal: b2, c3, d4.",learn:"El rey es lento pero valioso: si lo pierdes, pierdes la partida."},
+ {sec:"rey",kind:"any",title:"¡Jaque!",task:"Tu rey está en jaque. Muévelo a una casilla segura.",fen:"4r2k/8/8/8/8/8/8/4K3 w - - 0 1",
+  hint:"La torre negra ataca toda la columna e. Sal de ella.",learn:"Cuando el rey está en jaque, hay que salir de él. El rey nunca puede ir a una casilla atacada."},
+ // ===== ENROQUE =====
+ {sec:"enroque",kind:"solution",title:"Enroque corto",task:"Haz el enroque corto (hacia la torre de h1).",fen:"4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1",solution:["e1g1"],
+  hint:"Mueve el rey dos casillas hacia la derecha.",learn:"En el enroque corto el rey va a g1 y la torre salta a f1. Solo se puede si no hay piezas en medio y el rey y la torre no se han movido."},
+ {sec:"enroque",kind:"solution",title:"Enroque largo",task:"Ahora haz el enroque largo (hacia la torre de a1).",fen:"4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1",solution:["e1c1"],
+  hint:"Mueve el rey dos casillas hacia la izquierda.",learn:"En el enroque largo el rey va a c1 y la torre salta a d1. También funciona con las piezas negras."},
+ {sec:"enroque",kind:"solution",title:"Enroque negro",task:"Juegas con negras: haz el enroque corto.",fen:"r3k2r/pppppppp/8/8/8/8/8/4K3 b kq - 0 1",solution:["e8g8"],
+  hint:"El rey negro se mueve dos casillas hacia la derecha, a g8.",learn:"Las negras enrocan igual: el rey va a g8 y la torre a f8."},
+ {sec:"enroque",kind:"solution",title:"Cuidado con el jaque",task:"No puedes enrocar corto porque la torre negra vigila f1. ¿Puedes enrocar largo?",fen:"4kr2/8/8/8/8/8/PPPPP1PP/R3K2R w KQ - 0 1",solution:["e1c1"],
+  hint:"El enroque corto pasaría por f1, que está atacada. El largo sí es seguro.",learn:"El rey no puede enrocar si está en jaque, ni si pasa por una casilla atacada, ni si termina en una casilla atacada."},
+ // ===== CAPTURA AL PASO =====
+ {sec:"alpaso",kind:"solution",title:"Al paso (blancas)",task:"El peón negro acaba de avanzar de d7 a d5. ¡Captúralo al paso!",fen:"4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",solution:["e5d6"],
+  hint:"Mueve tu peón en diagonal a d6, la casilla que el peón negro acaba de cruzar.",learn:"Captura al paso: tu peón va a la casilla que el rival cruzó y el peón rival desaparece. Solo se puede hacer justo en la jugada siguiente."},
+ {sec:"alpaso",kind:"solution",title:"Al paso (negras)",task:"Juegas con negras. El peón blanco acaba de avanzar de e2 a e4. ¡Captúralo al paso!",fen:"4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1",solution:["d4e3"],
+  hint:"Mueve tu peón a e3.",learn:"También las negras pueden capturar al paso. El peón que captura al paso termina detrás del peón capturado."},
+ {sec:"alpaso",kind:"solution",title:"¿Cuál captura?",task:"Tienes dos capturas posibles. Elige la captura al paso.",fen:"4k3/8/2n5/3Pp3/8/8/8/4K3 w - e6 0 1",solution:["d5e6"],
+  hint:"El peón negro acaba de avanzar de e7 a e5. Captúralo yendo a e6.",learn:"Si no capturas al paso inmediatamente, pierdes ese derecho. ¡Es ahora o nunca!"},
+ // ===== MATE EN 1 =====
+ {sec:"mate",kind:"solution",mate:true,title:"Mate del pasillo",task:"Las blancas juegan y dan jaque mate en 1.",fen:"6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",solution:["a1a8"],
+  hint:"El rey negro está atrapado detrás de sus peones. Ataca la última fila.",learn:"Mate del pasillo: el rey no puede escapar porque sus propios peones le tapan las casillas."},
+ {sec:"mate",kind:"solution",mate:true,title:"Mate del pastor",task:"Las blancas juegan y dan jaque mate en 1.",fen:"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",solution:["h5f7"],
+  hint:"La dama y el alfil apuntan al mismo peón.",learn:"Mate del pastor: la dama captura en f7, protegida por el alfil, y el rey no tiene escapatoria."},
+ {sec:"mate",kind:"solution",mate:true,title:"Rey y torre",task:"Las blancas juegan y dan jaque mate en 1.",fen:"k7/8/1K6/8/8/8/8/7R w - - 0 1",solution:["h1h8"],
+  hint:"Tu rey ya vigila a7 y b7. Falta atacar la fila 8.",learn:"Tu rey cubre las casillas de escape y la torre da el jaque. ¡Así se da mate con rey y torre!"}
+];
+
+// ====== Puzles ======
+const PZ_KEY="ajedrez-local-puzles-v1";
+const pzGame=new Chess();
+let pzIdx=0,pz=null,pzTimer=null;
+function pzSolvedMap(){try{return JSON.parse(localStorage.getItem(PZ_KEY)||"{}").solved||{};}catch(e){return {};}}
+function pzSaveSolved(key){try{const s=pzSolvedMap();s[key]=1;localStorage.setItem(PZ_KEY,JSON.stringify({solved:s}));}catch(e){}}
+function pzKey(i){const p=PUZZLES[i];return p.sec+":"+p.title;}
+const STAR_SVG='<path d="M12 2l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.3 5.4 22.2 7 14.8 1.4 9.7l7.5-.8z" fill="#f7c93e" stroke="#a8740c" stroke-width="1.4" stroke-linejoin="round"/>';
+function starSvg(cls){return '<svg class="'+cls+'" viewBox="0 0 24 24">'+STAR_SVG+'</svg>';}
+
+function openPuzzleList(){
+ const solved=pzSolvedMap();
+ let done=0;PUZZLES.forEach((p,i)=>{if(solved[pzKey(i)])done++;});
+ $("pzProgText").textContent="Resueltos: "+done+" de "+PUZZLES.length;
+ $("pzProgBar").style.width=(PUZZLES.length?done*100/PUZZLES.length:0)+"%";
+ const box=$("pzSections");box.innerHTML="";
+ let nextMarked=false;
+ SECTIONS.forEach(sec=>{
+  const idxs=[];PUZZLES.forEach((p,i)=>{if(p.sec===sec.id)idxs.push(i);});
+  const d=idxs.filter(i=>solved[pzKey(i)]).length;
+  const card=document.createElement("div");card.className="pzsec";
+  card.innerHTML='<h3><span>'+pieceSvg("w",sec.icon,"secico")+sec.title+'</span><em>'+d+'/'+idxs.length+'</em></h3><p>'+sec.desc+'</p>';
+  const dots=document.createElement("div");dots.className="pzdots";
+  idxs.forEach((i,n)=>{
+   const b=document.createElement("button");
+   const isDone=!!solved[pzKey(i)];
+   b.className="pzdot"+(isDone?" done":"");
+   if(!isDone&&!nextMarked){b.classList.add("next");nextMarked=true;}
+   b.textContent=isDone?"✓":String(n+1);
+   b.addEventListener("click",()=>startPuzzle(i));
+   dots.appendChild(b);
+  });
+  card.appendChild(dots);box.appendChild(card);
+ });
+ showScreen("puzList");
+}
+
+function pzSide(){return pz.side;}
+function pzResetTurn(){const parts=pzGame.fen().split(" ");parts[1]=pz.side;parts[3]="-";pzGame.load(parts.join(" "));}
+function pzSetMsg(cls,text){pz.msg={cls,text};}
+function startPuzzle(i){
+ if(pzTimer){clearTimeout(pzTimer);pzTimer=null;}
+ pzIdx=i;const p=PUZZLES[i];
+ pzGame.load(p.fen);
+ pz={p:p,side:pzGame.turn(),step:0,used:0,stars:(p.stars||[]).slice(),ctrl:p.mover||null,solved:false,locked:false,
+     selected:null,possible:[],hintSq:null,wrongSq:null,last:null,msg:{cls:"",text:"👆 Toca una pieza para ver a dónde puede ir."}};
+ showScreen("puzzle");renderPuzzle();
+}
+function renderPuzzle(){
+ const p=pz.p,sec=SECTIONS.find(s=>s.id===p.sec);
+ const secIdx=PUZZLES.map((q,i)=>q.sec===p.sec?i:-1).filter(i=>i>=0);
+ $("pzTitle").textContent=sec.title+" · "+p.title;
+ $("pzCount").textContent=(secIdx.indexOf(pzIdx)+1)+"/"+secIdx.length;
+ let task=p.task;
+ if(p.kind==="stars"){
+  task+="<small>⭐ Jugadas: "+pz.used+" de "+p.limit+(p.stars.length>1?" · Estrellas que faltan: "+pz.stars.length:"")+"</small>";
+ }
+ $("pzTask").innerHTML=task;
+ const board=$("pzBoard");board.innerHTML="";
+ const pos=pzGame.board(),flipped=pz.side==="b";
+ for(let dr=0;dr<8;dr++)for(let dc=0;dc<8;dc++){
+  const r=flipped?7-dr:dr,c=flipped?7-dc:dc;
+  const name="abcdefgh"[c]+(8-r),sq=document.createElement("div");
+  sq.className="square "+((r+c)%2===0?"light":"dark");
+  if(pz.last&&(pz.last.from===name||pz.last.to===name))sq.classList.add("last");
+  if(pz.selected===name)sq.classList.add("selected");
+  if(pz.hintSq===name)sq.classList.add("hintsq");
+  if(pz.wrongSq===name)sq.classList.add("wrongsq");
+  const move=pz.possible.find(m=>m.to===name);
+  if(move)sq.classList.add(move.captured||move.flags.includes("e")?"capture":"target");
+  const piece=pos[r][c],isStar=pz.stars.indexOf(name)>=0;
+  sq.innerHTML=(isStar?starSvg(piece?"staro":"starc"):"")+(piece?pieceSvg(piece.color,piece.type):"");
+  sq.addEventListener("click",()=>pzClick(name));
+  board.appendChild(sq);
+ }
+ const m=$("pzMsg");m.className="pzmsg"+(pz.msg.cls?" "+pz.msg.cls:"");m.textContent=pz.msg.text;
+ $("pzNextBtn").style.display=pz.solved?"":"none";
+ $("pzNextBtn").textContent=pzIdx<PUZZLES.length-1?"Siguiente →":"🏁 Ver la lista";
+ $("pzHintBtn").disabled=pz.solved;
+}
+function pzClick(square){
+ if(pz.locked||pz.solved)return;
+ const g=pzGame,piece=g.get(square);
+ if(pz.selected){
+  const move=pz.possible.find(m=>m.to===square);
+  if(move){pzAttempt(pz.selected,square);return;}
+ }
+ const mine=piece&&piece.color===pz.side&&(!pz.ctrl||pz.ctrl===square);
+ if(mine){pz.selected=square;pz.possible=g.moves({square,verbose:true});pz.hintSq=null;}
+ else{pz.selected=null;pz.possible=[];}
+ renderPuzzle();
+}
+function pzSound(played){
+ if(pzGame.in_checkmate())playSound("mate");
+ else if(pzGame.in_check())playSound("check");
+ else if(played&&played.captured)playSound("capture");
+ else playSound("move");
+}
+function pzRetry(msgText){
+ if(pzTimer){clearTimeout(pzTimer);pzTimer=null;}
+ const p=pz.p;
+ pzGame.load(p.fen);
+ pz={p:p,side:pzGame.turn(),step:0,used:0,stars:(p.stars||[]).slice(),ctrl:p.mover||null,solved:false,locked:false,
+     selected:null,possible:[],hintSq:null,wrongSq:null,last:null,msg:{cls:"",text:msgText||"👆 Toca una pieza para ver a dónde puede ir."}};
+ renderPuzzle();
+}
+function pzWrong(text,delayFn,sq){
+ pz.locked=true;pz.selected=null;pz.possible=[];pz.wrongSq=sq||null;
+ pzSetMsg("bad","✗ "+text);
+ playSound("wrong");
+ renderPuzzle();
+ const w=$("pzWrap");w.classList.remove("shake");void w.offsetWidth;w.classList.add("shake");
+ pzTimer=setTimeout(()=>{pzTimer=null;delayFn();},900);
+}
+function pzSuccess(extra){
+ pz.solved=true;pz.locked=false;pz.selected=null;pz.possible=[];pz.hintSq=null;pz.stars=[];
+ pzSaveSolved(pzKey(pzIdx));
+ pzSetMsg("ok","✅ ¡Correcto! "+pz.p.learn+(extra?" "+extra:""));
+ renderPuzzle();
+ setTimeout(()=>playSound("ok"),260);
+}
+function pzAttempt(from,to){
+ const p=pz.p,g=pzGame;
+ if(p.kind==="stars"){
+  const played=g.move({from,to,promotion:"q"});
+  if(!played){renderPuzzle();return;}
+  pz.used++;pz.last={from,to};pz.ctrl=to;pz.hintSq=null;
+  pzSound(played);
+  const k=pz.stars.indexOf(to);if(k>=0)pz.stars.splice(k,1);
+  const extra=played.promotion?"¡Tu peón se coronó!":"";
+  if(!pz.stars.length){pzSuccess(extra);return;}
+  if(pz.used>=p.limit){
+   const txt=p.limit===1?"Esa no es la casilla de la estrella. ¡Inténtalo otra vez!":"Se acabaron las jugadas y faltan estrellas. ¡Vuelve a intentarlo!";
+   pzWrong(txt,()=>pzRetry(),to);return;
+  }
+  pzResetTurn();pz.selected=null;pz.possible=[];
+  pzSetMsg("","👍 Bien. Sigue: te quedan "+(p.limit-pz.used)+" jugada"+(p.limit-pz.used===1?"":"s")+".");
+  renderPuzzle();return;
+ }
+ if(p.kind==="any"){
+  const played=g.move({from,to,promotion:"q"});
+  if(!played){renderPuzzle();return;}
+  pz.last={from,to};pzSound(played);pzSuccess();return;
+ }
+ // kind === "solution"
+ const expected=p.solution[pz.step];
+ const played=g.move({from,to,promotion:"q"});
+ if(!played){renderPuzzle();return;}
+ const right=p.mate?g.in_checkmate():(from+to===expected);
+ if(!right){
+  pz.last=null;pzSound(played);
+  const info=(p.sec==="alpaso"&&!(played.flags.indexOf("e")>=0))?"Esa no es la captura al paso. ¡Busca otra!":
+             (p.mate?"Eso no es jaque mate. ¡Busca otra jugada!":"Esa no es la jugada. ¡Inténtalo otra vez!");
+  pzWrong(info,()=>{g.undo();pz.wrongSq=null;pzSetMsg("","👆 Inténtalo otra vez.");pz.locked=false;renderPuzzle();},to);
+  return;
+ }
+ pz.last={from,to};pzSound(played);pz.step++;pz.hintSq=null;
+ if(p.mate||pz.step>=p.solution.length){
+  pzSuccess(played.flags.indexOf("e")>=0?"":"");return;
+ }
+ // Respuesta automática del rival
+ pz.locked=true;pz.selected=null;pz.possible=[];renderPuzzle();
+ pzTimer=setTimeout(()=>{
+  pzTimer=null;
+  const r=p.solution[pz.step],pl=g.move({from:r.slice(0,2),to:r.slice(2,4),promotion:"q"});
+  pz.step++;pz.last={from:r.slice(0,2),to:r.slice(2,4)};pz.locked=false;
+  if(pl)pzSound(pl);
+  pzSetMsg("","👍 Muy bien. Ahora te toca de nuevo.");renderPuzzle();
+ },650);
+}
+function pzHint(){
+ if(pz.solved||pz.locked)return;
+ const p=pz.p;
+ if(p.kind==="solution")pz.hintSq=p.solution[pz.step].slice(0,2);
+ else if(p.kind==="stars"){
+  if(pz.ctrl)pz.hintSq=pz.ctrl;
+  else{const pos=pzGame.board();outer:for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=pos[r][c];if(x&&x.color===pz.side){pz.hintSq="abcdefgh"[c]+(8-r);break outer;}}}
+ }
+ pzSetMsg("","💡 "+p.hint);renderPuzzle();
+}
+function pzNext(){
+ if(pzIdx<PUZZLES.length-1)startPuzzle(pzIdx+1);
+ else openPuzzleList();
+}
+$("puzzlesBtn").addEventListener("click",openPuzzleList);
+$("pzListBack").addEventListener("click",()=>{refreshHome();showScreen("home");});
+$("pzListBtn").addEventListener("click",()=>{if(pzTimer){clearTimeout(pzTimer);pzTimer=null;}openPuzzleList();});
+$("pzHintBtn").addEventListener("click",pzHint);
+$("pzRetryBtn").addEventListener("click",()=>pzRetry());
+$("pzNextBtn").addEventListener("click",pzNext);
+$("pzReset").addEventListener("click",()=>{if(confirm("¿Borrar todo el progreso de los puzles?")){try{localStorage.removeItem(PZ_KEY);}catch(e){}openPuzzleList();}});
 let installPrompt;
 let reloadingForUpdate=false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});

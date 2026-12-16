@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – VERSIÓN 9
+AJEDREZ LOCAL – VERSIÓN 11
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -43,3 +43,23 @@ V9: NUEVAS FUNCIONES
 - La partida contra la computadora también se guarda y se puede continuar.
 
 AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js. El motor cambió (ahora incluye la inteligencia de la computadora), así que chess.min.js también hay que subirlo.
+
+
+V10: PUZLES PARA APRENDER (estilo Lichess)
+- En la pantalla de inicio hay un botón nuevo: "Puzles para aprender".
+- 31 puzles en 9 secciones: peón, torre, alfil, dama, caballo, rey, enroque, captura al paso y jaque mate en 1.
+- Cada puzle explica qué hacer. Si el puzle muestra estrellas, hay que llegar a ellas (o capturar las piezas marcadas) con el número de jugadas indicado.
+- Botones: Pista (resalta la pieza que debes mover), Reintentar y Lista. Si fallas, la jugada se deshace sola y puedes intentarlo otra vez.
+- Al resolver un puzle aparece una explicación de la regla. El progreso se guarda en el teléfono.
+- El motor ahora admite posiciones sin rey (las usan las lecciones de una sola pieza).
+
+AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
+
+
+V11: NIVELES DE LA COMPUTADORA RECALIBRADOS
+- Los niveles Medio y Difícil eran demasiado fuertes. Ahora la computadora es mucho más débil y comete errores parecidos a los de una persona (a veces no ve una amenaza, a veces elige una jugada regular).
+- Fácil: para aprender, comete muchos errores. Medio: para jugar relajado. Difícil: juega bien pero también puede equivocarse.
+- Piensa más rápido (menos de 1 segundo).
+- En la pantalla de dificultad ahora aparece una descripción de cada nivel.
+
+AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
