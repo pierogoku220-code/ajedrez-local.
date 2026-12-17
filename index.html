@@ -113,6 +113,89 @@ button.dim{background:#344b5d}
 .wrongsq{background:#e55a5a!important}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+/* Battle Skills */
+#btBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1/1;border:3px solid #171717;border-radius:3px;overflow:hidden;touch-action:manipulation;box-shadow:0 8px 22px #0004}
+.skcard{width:min(92vw,520px);background:var(--panel);border-radius:14px;padding:10px 12px;text-align:left;display:flex;gap:12px;align-items:flex-start}
+.skcard .pc{width:42px;height:42px;flex:none;stroke-width:4;margin-top:2px}
+.skcard b{color:var(--gold);font-size:16px}.skcard .skp{color:#9fb3c2;font-size:13px}
+.skcard p{margin:4px 0 0;font-size:13px;line-height:1.38;color:#d6e0e8}.skcard u{text-decoration:none;font-weight:800;color:#b9c9d6}
+.btrules{width:min(92vw,520px);background:#2a3b4b;border:1px dashed #ffffff22;border-radius:14px;padding:10px 14px 10px 28px;text-align:left;font-size:13px;line-height:1.5;color:#d6e0e8}
+.btrules li{margin:3px 0}.btrules h4{margin:0 0 4px -16px;color:var(--gold);font-size:14px}
+#battleScreen{gap:6px}
+.btstatus{font-weight:750;font-size:clamp(13px,3.7vw,16px);min-height:32px;padding:6px 14px;border-radius:999px;background:var(--panel);display:flex;align-items:center;justify-content:center;max-width:100%}
+.skwrap{width:min(94vw,520px);border-radius:12px;padding:4px 5px 5px;border:2px solid transparent;background:#26394a}
+.skwrap.active{border-color:var(--green);background:#2f4a5e}
+.sktitle{font-size:12px;font-weight:800;text-align:left;padding:0 4px 3px;color:#cbd5dd;letter-spacing:.3px}
+.skillbar{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.chip{position:relative;min-height:48px;padding:3px 0;border-radius:10px;background:linear-gradient(90deg,#3f8556 var(--p,0%),#34495b var(--p,0%));border:2px solid #ffffff14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:12px;font-weight:800;box-shadow:none;color:#fff}
+.chip .pc{width:24px;height:24px;stroke-width:5;filter:drop-shadow(0 1px 1px #0005)}
+.chip span{line-height:1.1}
+.chip.unlocked{background:#a67c1d;border-color:var(--gold);animation:glow 1.1s infinite}
+.chip.assigned{background:#2f6b3a;border-color:#8fd18f}
+.chip.assigned.ready{animation:glow2 1.2s infinite}
+@keyframes glow{50%{box-shadow:0 0 12px 2px #f5c518aa}}
+@keyframes glow2{50%{box-shadow:0 0 12px 2px #7dff9aaa}}
+.btboardwrap{position:relative;width:min(94vw,520px,calc(100svh - 440px));min-width:min(94vw,290px);flex:none}
+#btFx{position:absolute;inset:3px;pointer-events:none;overflow:hidden;z-index:6}
+.bdg{position:absolute;top:2px;left:2px;width:30%;height:30%;z-index:3;filter:drop-shadow(0 0 3px #ffd54a);animation:twinkle 1.4s ease-in-out infinite}
+.shd{position:absolute;bottom:2px;right:2px;width:32%;height:32%;z-index:3;filter:drop-shadow(0 0 4px #4ec9ff)}
+.shielded::before{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid #4ec9ff;box-shadow:0 0 10px #4ec9ffaa,inset 0 0 8px #4ec9ff88;z-index:2;pointer-events:none}
+.cand{box-shadow:inset 0 0 0 5px #ffd54a;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{box-shadow:inset 0 0 0 5px #ffd54a44}}
+.atarget{box-shadow:inset 0 0 0 4px #c27dff}
+.atarget::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#c27dffcc;z-index:3}
+.atarget.occ::after{width:auto;height:auto;inset:3px;background:transparent;border:4px solid #c27dffcc}
+.apreview{background-image:linear-gradient(#ff4d6d88,#ff4d6d88)!important;box-shadow:inset 0 0 0 4px #ff4d6d}
+.apreview-s{background-image:linear-gradient(#4ec9ff77,#4ec9ff77)!important;box-shadow:inset 0 0 0 4px #4ec9ff}
+.apreview-to{background-image:linear-gradient(#c27dff88,#c27dff88)!important;box-shadow:inset 0 0 0 4px #c27dff}
+.pop .pc{animation:popin .5s ease-out}
+@keyframes popin{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+.btbanner{width:min(94vw,520px);background:#3a2f55;border:2px solid #c27dff;border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left}
+.btbanner .bantxt{flex:1;font-size:14px;line-height:1.3}
+.btbanner .banbtns{display:flex;gap:6px}
+.btbanner button{font-size:13px;padding:8px 10px;min-height:40px}
+.btbtns{width:min(94vw,520px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.btbtns button{font-size:12px;padding:8px 1px;min-height:42px}
+#btHistory{width:min(94vw,520px);background:var(--panel);padding:8px 13px;border:1px solid #ffffff12;border-radius:13px;text-align:left;line-height:1.55;overflow-wrap:anywhere;min-height:40px;max-height:64px;overflow-y:auto;font-size:14px}
+#btBackdrop{position:fixed;inset:0;background:#000a;display:none;z-index:50}
+#btSheet{position:fixed;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:#243545;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);z-index:51;display:none;text-align:left;box-shadow:0 -8px 30px #000a;max-width:560px;margin:0 auto}
+#btBackdrop.show,#btSheet.show{display:block}
+.shtitle{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--gold);margin:0 0 8px}
+.shtitle .pc{width:34px;height:34px;stroke-width:4;flex:none}
+.shbody{font-size:15px;line-height:1.45;color:#e6edf3}
+.shbody p{margin:6px 0}.shbody .mut{color:#b9c9d6;font-size:14px}
+.shbar{height:12px;background:#17222c;border-radius:7px;overflow:hidden;margin:6px 0}
+.shbar>i{display:block;height:100%;background:var(--green)}
+.shbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.shbtns button{width:100%;min-height:50px;font-size:16px}
+.candbtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.candbtn .pc{width:32px;height:32px;stroke-width:4}
+.promorow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.promorow button{background:#34495b;min-height:64px;padding:4px}
+.promorow .pc{width:44px;height:44px;stroke-width:4}
+#btToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:#101a22f0;border:1px solid #ffffff30;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:70;display:none;max-width:88vw;text-align:center}
+#btToast.show{display:block;animation:fadeout 2.6s forwards}
+@keyframes fadeout{0%{opacity:0;transform:translate(-50%,-8px)}8%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+/* Efectos */
+.fxsvg{position:absolute;inset:0;width:100%;height:100%}
+.fxray{stroke:#d9a8ff;stroke-width:.22;stroke-linecap:round;filter:drop-shadow(0 0 .25px #c27dff);animation:ray .7s ease-out forwards}
+.fxray2{stroke:#fff;stroke-width:.08;stroke-linecap:round;animation:ray .7s ease-out forwards}
+@keyframes ray{0%{opacity:0;stroke-dasharray:0 20}15%{opacity:1;stroke-dasharray:20 0}100%{opacity:0;stroke-dasharray:20 0}}
+.fxdash{stroke:#ffd54a;stroke-width:.34;stroke-linecap:round;opacity:.9;animation:trail .6s ease-out forwards}
+@keyframes trail{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+.fxsq{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center}
+.fxburst{border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffb347 28%,#ff4d4d99 60%,#ff4d4d00 72%);animation:burst .7s ease-out forwards}
+@keyframes burst{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.7);opacity:0}}
+.fxflash{border-radius:50%;background:radial-gradient(circle,#fff 0%,#9fe8ff 35%,#9fe8ff00 70%);animation:flash .6s ease-out forwards}
+@keyframes flash{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.fxring{border-radius:50%;border:4px solid #4ec9ff;box-shadow:0 0 14px #4ec9ff,inset 0 0 12px #4ec9ff88;animation:ring .9s ease-out forwards}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.fxaura{border-radius:50%;border:5px solid #ffd54a;box-shadow:0 0 22px #ffd54a,inset 0 0 22px #ffd54a88;width:37.5%;height:37.5%;animation:aura 1.1s ease-out forwards}
+@keyframes aura{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.boardshake{animation:shake .4s}
+#btHistory{order:7}
+.atarget.lite{box-shadow:none}
+.atarget.lite::after{width:20%;height:20%}
 </style>
 </head>
 <body><main>
@@ -171,7 +254,7 @@ button.dim{background:#344b5d}
  <button class="midbtn secondary" id="continueBtn" style="display:none">↺ Continuar partida</button>
  <button id="installBtn" class="midbtn install">＋ Instalar app</button>
  <button id="updateBtn" class="midbtn dim">↻ Buscar actualizaciones</button>
- <div class="ver">Versión 11</div>
+ <div class="ver">Versión 12</div>
 </section>
 
 <!-- ELEGIR MODO -->
@@ -179,6 +262,7 @@ button.dim{background:#344b5d}
  <h2>¿Cómo quieres jugar?</h2>
  <button class="bigbtn modebtn" id="twoBtn">👥 Dos jugadores<small>En este mismo celular</small></button>
  <button class="bigbtn modebtn" id="cpuBtn">🤖 Contra la computadora<small>Elige dificultad y color</small></button>
+ <button class="bigbtn modebtn" id="battleBtn" style="background:#8a4fd0">⚔️ Battle Skills<small>Misiones y habilidades especiales</small></button>
  <button class="midbtn secondary" id="modeBackBtn">← Volver</button>
 </section>
 
@@ -244,7 +328,40 @@ button.dim{background:#344b5d}
  </div>
 </section>
 
+
+<!-- BATTLE SKILLS: PRESENTACIÓN -->
+<section id="battleIntroScreen" class="screen">
+ <h2>⚔️ Battle Skills</h2>
+ <p class="sub">Ajedrez con misiones y habilidades · 2 jugadores</p>
+ <button class="bigbtn" id="btNewBtn">▶ Nueva partida</button>
+ <button class="midbtn secondary" id="btContBtn" style="display:none">↺ Continuar partida</button>
+ <button class="midbtn secondary" id="btIntroBack">← Volver</button>
+ <div id="btCards" style="display:contents"></div>
+ <div class="btrules" id="btRules"></div>
+</section>
+
+<!-- BATTLE SKILLS: PARTIDA -->
+<section id="battleScreen" class="screen">
+ <div class="btstatus" id="btStatus"></div>
+ <div class="skwrap" id="btWrapB"><div class="sktitle">⚫ NEGRAS</div><div class="skillbar" id="btBarB"></div></div>
+ <div class="btboardwrap"><div id="btBoard" aria-label="Tablero Battle Skills"></div><div id="btFx"></div></div>
+ <div class="skwrap" id="btWrapW"><div class="sktitle">⚪ BLANCAS</div><div class="skillbar" id="btBarW"></div></div>
+ <div class="btbanner" id="btBanner" style="display:none"></div>
+ <div class="btbtns">
+  <button id="btUndo" class="secondary">↶ Deshacer</button>
+  <button id="btRedo" class="secondary">↷ Rehacer</button>
+  <button id="btRulesBtn" class="secondary">📖 Reglas</button>
+  <button id="btRestart">⟳ Reiniciar</button>
+  <button id="btMenu" class="dim">☰ Menú</button>
+ </div>
+ <h3 class="history-title">Movimientos</h3><div id="btHistory">Todavía no hay movimientos.</div>
+</section>
+
 </main>
+<div id="btBackdrop"></div>
+<div id="btSheet"><div id="btSheetBody"></div></div>
+<div id="btToast"></div>
+
 <script src="./chess.min.js"></script>
 <script>
 if(typeof Chess!=="function"){document.querySelector("main").innerHTML='<p style="padding:30px;font-weight:700">Error: no se cargó el motor de ajedrez (chess.min.js). Sube también ese archivo.</p>';throw new Error("Motor chess.min.js no cargado");}
@@ -324,6 +441,20 @@ async function playSound(kind){
    tone(659.25,0,0.14,'triangle',0.42);
    tone(880,0.12,0.14,'triangle',0.44);
    tone(1174.7,0.24,0.34,'triangle',0.46);
+  }else if(kind==='unlock'){
+   tone(523.25,0,0.14,'triangle',0.4);tone(659.25,0.1,0.14,'triangle',0.42);tone(783.99,0.2,0.14,'triangle',0.44);tone(1046.5,0.3,0.5,'triangle',0.5);tone(1568,0.32,0.45,'sine',0.25);
+  }else if(kind==='dash'){
+   tone(300,0,0.2,'sawtooth',0.28,900);tone(450,0.04,0.18,'triangle',0.3,1200);
+  }else if(kind==='tele'){
+   tone(1400,0,0.22,'sine',0.35,260);tone(260,0.2,0.26,'sine',0.38,1500);tone(2100,0.32,0.18,'triangle',0.22,900);
+  }else if(kind==='ray'){
+   tone(220,0,0.09,'sawtooth',0.3,2400);tone(2400,0.08,0.16,'square',0.22,500);tone(120,0.1,0.3,'triangle',0.4,50);
+  }else if(kind==='shieldfx'){
+   tone(880,0,0.12,'triangle',0.38);tone(1318.5,0.09,0.4,'sine',0.38);tone(1760,0.14,0.45,'sine',0.2);
+  }else if(kind==='boom'){
+   tone(150,0,0.55,'sawtooth',0.6,32);tone(95,0.01,0.5,'square',0.5,28);tone(520,0,0.22,'sawtooth',0.3,70);woodImpact(0,1,0.9);
+  }else if(kind==='aura'){
+   tone(392,0,0.7,'sine',0.34);tone(493.9,0.05,0.7,'sine',0.3);tone(587.3,0.1,0.8,'sine',0.3);tone(784,0.15,0.9,'triangle',0.22);
   }else if(kind==='wrong'){
    tone(196,0,0.16,'square',0.26,150);
    tone(147,0.15,0.26,'square',0.26,105);
@@ -345,7 +476,7 @@ function isCpu(){return setup.mode==="cpu";}
 
 // ====== Pantallas ======
 let currentScreen="home";
-const SCREEN_IDS={home:"home",mode:"modeScreen",cpu:"cpuScreen",time:"timeScreen",game:"gameScreen",puzList:"puzListScreen",puzzle:"puzzleScreen"};
+const SCREEN_IDS={home:"home",mode:"modeScreen",cpu:"cpuScreen",time:"timeScreen",game:"gameScreen",puzList:"puzListScreen",puzzle:"puzzleScreen",battleIntro:"battleIntroScreen",battle:"battleScreen"};
 let timeBack="mode";
 function showScreen(name){
  currentScreen=name;
@@ -976,6 +1107,806 @@ $("pzHintBtn").addEventListener("click",pzHint);
 $("pzRetryBtn").addEventListener("click",()=>pzRetry());
 $("pzNextBtn").addEventListener("click",pzNext);
 $("pzReset").addEventListener("click",()=>{if(confirm("¿Borrar todo el progreso de los puzles?")){try{localStorage.removeItem(PZ_KEY);}catch(e){}openPuzzleList();}});
+/* ===== BATTLE SKILLS · NÚCLEO DE REGLAS (sin interfaz) =====
+   Arquitectura:
+   - El estado es un objeto simple (JSON): posición (FEN), habilidades de cada jugador, escudos activos, última acción y resultado.
+   - Toda jugada o habilidad es una función pura: recibe un estado y devuelve un estado NUEVO (o un motivo de rechazo).
+   - El motor de ajedrez (Chess) decide siempre la legalidad: jugadas normales, jaque, mate, ahogado y tablas.
+   - Las habilidades modifican la posición y luego se comprueba con el motor que el rey propio no queda en jaque.
+   - Deshacer/rehacer = lista de estados (instantáneas). Guardar/cargar = esa lista en JSON. */
+const BattleCore=(function(){
+ 'use strict';
+ var FILES='abcdefgh',TYPES=['p','n','b','r','q','k'];
+ var START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+ var TARGET={p:5,n:3,b:5,r:3,q:3,k:10};
+ var INFO={
+  p:{name:'Segundo impulso',piece:'Peón',
+     mission:'Avanza 5 casillas en total con peones.',
+     ability:'El peón asignado avanza dos casillas en línea recta. Ambas deben estar libres: no captura ni atraviesa piezas.'},
+  n:{name:'Salto fantasma',piece:'Caballo',
+     mission:'Realiza 3 capturas con caballos.',
+     ability:'El caballo asignado se teletransporta a cualquier casilla libre del tablero. No puede capturar con esta habilidad.'},
+  b:{name:'Rayo arcano',piece:'Alfil',
+     mission:'Realiza 5 movimientos con alfiles.',
+     ability:'El alfil asignado no se mueve y elimina una pieza enemiga en su diagonal, a máximo 3 casillas y sin atravesar piezas. No afecta al rey.'},
+  r:{name:'Escudo protector',piece:'Torre',
+     mission:'Bloquea 3 ataques enemigos con movimientos de torre que protejan piezas aliadas amenazadas.',
+     ability:'Una pieza aliada no puede ser capturada ni eliminada durante el siguiente turno enemigo. No protege al rey de jaques.'},
+  q:{name:'Explosión mágica',piece:'Reina',
+     mission:'Realiza 3 capturas con la reina.',
+     ability:'Elige una pieza enemiga: se elimina junto con las piezas enemigas en casillas adyacentes. No afecta a tus piezas ni a los reyes.'},
+  k:{name:'Aura real',piece:'Rey',
+     mission:'Sobrevive 10 turnos propios sin recibir jaque.',
+     ability:'Las piezas aliadas junto al rey quedan protegidas durante el siguiente turno enemigo. No impide jaques ni jaques mates.'}
+ };
+ var eng=new Chess();
+
+ function opp(c){return c==='w'?'b':'w';}
+ function sqIdx(s){return (8-parseInt(s.charAt(1),10))*8+FILES.indexOf(s.charAt(0));}
+ function sqName(i){return FILES.charAt(i&7)+(8-(i>>3));}
+ function clone(o){return JSON.parse(JSON.stringify(o));}
+ function fail(reason){return {ok:false,reason:reason};}
+ function turnOf(state){return state.fen.split(' ')[1];}
+
+ function parseFen(fen){
+  var p=fen.split(' '),rows=p[0].split('/'),b=[],r,i,ch,n,k;
+  for(r=0;r<8;r++){
+   for(i=0;i<rows[r].length;i++){
+    ch=rows[r].charAt(i);n=parseInt(ch,10);
+    if(n>0){for(k=0;k<n;k++)b.push(null);}
+    else b.push({type:ch.toLowerCase(),color:ch===ch.toUpperCase()?'w':'b'});
+   }
+  }
+  return {b:b,turn:p[1],cast:p[2],ep:p[3],half:parseInt(p[4],10)||0,full:parseInt(p[5],10)||1};
+ }
+ function toFen(P){
+  var s='',r,c,e,x;
+  for(r=0;r<8;r++){
+   e=0;
+   for(c=0;c<8;c++){
+    x=P.b[r*8+c];
+    if(!x)e++;
+    else{if(e){s+=e;e=0;}s+=x.color==='w'?x.type.toUpperCase():x.type;}
+   }
+   if(e)s+=e;
+   if(r<7)s+='/';
+  }
+  return s+' '+P.turn+' '+P.cast+' '+P.ep+' '+P.half+' '+P.full;
+ }
+ function fixCast(P){
+  var s=P.cast==='-'?'':P.cast,out='';
+  function is(i,t,c){var x=P.b[i];return x&&x.type===t&&x.color===c;}
+  if(s.indexOf('K')>=0&&is(60,'k','w')&&is(63,'r','w'))out+='K';
+  if(s.indexOf('Q')>=0&&is(60,'k','w')&&is(56,'r','w'))out+='Q';
+  if(s.indexOf('k')>=0&&is(4,'k','b')&&is(7,'r','b'))out+='k';
+  if(s.indexOf('q')>=0&&is(4,'k','b')&&is(0,'r','b'))out+='q';
+  P.cast=out||'-';
+ }
+ // ¿Está en jaque el rey de `color` en esta posición? (comprobado por el motor)
+ function inCheckFor(fen,color){
+  var P=parseFen(fen);P.turn=color;P.ep='-';
+  eng.load(toFen(P));
+  return eng.in_check();
+ }
+
+ function newState(fen){
+  var sk={w:{},b:{}};
+  ['w','b'].forEach(function(c){TYPES.forEach(function(t){sk[c][t]={progress:0,status:'mission',sq:null};});});
+  return {fen:fen||START,skills:sk,shields:{w:[],b:[]},last:null,over:null,ply:0,events:[]};
+ }
+
+ // Jugadas normales legales. Los escudos activos del rival impiden capturar sus piezas,
+ // salvo si quien mueve está en jaque (así un escudo nunca crea un mate ni impide salir de un jaque).
+ function activeShields(state,color){
+  if(inCheckFor(state.fen,color))return [];
+  return state.shields[opp(color)]||[];
+ }
+ function legalMoves(state){
+  eng.load(state.fen);
+  var all=eng.moves({verbose:true}),turn=turnOf(state);
+  var sh=eng.in_check()?[]:(state.shields[opp(turn)]||[]);
+  if(!sh.length)return all;
+  var f=all.filter(function(m){
+   if(!m.captured)return true;
+   var cs=m.to;
+   if(m.flags.indexOf('e')>=0)cs=m.to.charAt(0)+m.from.charAt(1);
+   return sh.indexOf(cs)<0;
+  });
+  return f.length?f:all;
+ }
+
+ function bump(ns,color,type,amount,events){
+  var s=ns.skills[color][type];
+  if(s.status!=='mission'||amount<=0)return;
+  s.progress=Math.min(TARGET[type],s.progress+amount);
+  if(s.progress>=TARGET[type]){s.status='unlocked';events.push({kind:'unlock',color:color,type:type});}
+ }
+ function kingSquare(fen,color){
+  var P=parseFen(fen),i;
+  for(i=0;i<64;i++){if(P.b[i]&&P.b[i].type==='k'&&P.b[i].color===color)return sqName(i);}
+  return null;
+ }
+ function autoAssignKing(ns,color,events){
+  var s=ns.skills[color].k;
+  if(s.status==='unlocked'){
+   var ks=kingSquare(ns.fen,color);
+   if(ks){s.status='assigned';s.sq=ks;
+    events.forEach(function(e){if(e.kind==='unlock'&&e.color===color&&e.type==='k')e.auto=true;});}
+  }
+ }
+ function kingTurn(ns,color,wasCheck,events){
+  var s=ns.skills[color].k;
+  if(s.status!=='mission')return;
+  if(wasCheck)s.progress=0;
+  else s.progress++;
+  if(s.progress>=TARGET.k){s.progress=TARGET.k;s.status='unlocked';events.push({kind:'unlock',color:color,type:'k'});}
+ }
+ // Comprueba que cada habilidad asignada siga vinculada a una pieza real de su tipo
+ function normalize(ns){
+  var P=parseFen(ns.fen);
+  ['w','b'].forEach(function(c){
+   TYPES.forEach(function(t){
+    var s=ns.skills[c][t];
+    if(s.status!=='assigned')return;
+    var x=s.sq?P.b[sqIdx(s.sq)]:null;
+    if(!(x&&x.type===t&&x.color===c)){
+     if(t==='k'){var ks=kingSquare(ns.fen,c);if(ks){s.sq=ks;return;}}
+     s.status='unlocked';s.sq=null;
+    }
+   });
+  });
+ }
+ function trackMove(ns,color,m){
+  var s=ns.skills[color][m.piece];
+  if(s&&s.status==='assigned'&&s.sq===m.from)s.sq=m.to;
+  if(m.flags.indexOf('k')>=0||m.flags.indexOf('q')>=0){
+   var rank=color==='w'?'1':'8',rs=ns.skills[color].r;
+   if(m.flags.indexOf('k')>=0&&rs.status==='assigned'&&rs.sq==='h'+rank)rs.sq='f'+rank;
+   if(m.flags.indexOf('q')>=0&&rs.status==='assigned'&&rs.sq==='a'+rank)rs.sq='d'+rank;
+  }
+ }
+ function finishOver(ns,color){
+  eng.load(ns.fen);
+  if(eng.in_checkmate())ns.over={result:'mate',winner:color};
+  else if(eng.in_stalemate())ns.over={result:'draw',reason:'Rey ahogado'};
+  else if(eng.in_draw())ns.over={result:'draw',reason:'Material insuficiente o regla de 50 jugadas'};
+ }
+
+ // Capturas legales que el rival podría hacer sobre la casilla `sq` (amenazas reales)
+ function threateners(fen,color,sq){
+  var P=parseFen(fen),res=[];
+  P.turn=opp(color);P.ep='-';
+  eng.load(toFen(P));
+  eng.moves({verbose:true}).forEach(function(x){
+   if(x.to===sq&&x.captured&&x.captured!=='k')res.push(x.from);
+  });
+  return res;
+ }
+ // Misión de la torre: ¿esta jugada de torre bloquea un ataque contra una pieza aliada amenazada?
+ // Cuenta si, tras la jugada, algún atacante de una pieza aliada ya no puede capturarla
+ // (la torre se interpuso en su línea o capturó al atacante).
+ function rookBlocks(preFen,postFen,m,color){
+  var P=parseFen(preFen),i,sq,before,after,j;
+  for(i=0;i<64;i++){
+   var x=P.b[i];
+   if(!x||x.color!==color||x.type==='k')continue;
+   sq=sqName(i);
+   if(sq===m.from)continue;
+   before=threateners(preFen,color,sq);
+   if(!before.length)continue;
+   after=threateners(postFen,color,sq);
+   for(j=0;j<before.length;j++){if(after.indexOf(before[j])<0)return true;}
+  }
+  return false;
+ }
+
+ function playMove(state,mv){
+  if(state.over)return fail('La partida ya terminó.');
+  var all=legalMoves(state),m=null,i,promo=mv.promotion||'q';
+  for(i=0;i<all.length;i++){
+   var x=all[i];
+   if(x.from===mv.from&&x.to===mv.to&&(!x.promotion||x.promotion===promo)){m=x;break;}
+  }
+  if(!m)return fail('Jugada no permitida.');
+  var color=turnOf(state),ns=clone(state),events=[];
+  var wasCheck=inCheckFor(state.fen,color);
+  eng.load(state.fen);
+  var played=eng.move({from:m.from,to:m.to,promotion:m.promotion});
+  ns.fen=eng.fen();
+  if(m.piece==='p')bump(ns,color,'p',Math.abs(parseInt(m.to.charAt(1),10)-parseInt(m.from.charAt(1),10)),events);
+  if(m.piece==='n'&&m.captured)bump(ns,color,'n',1,events);
+  if(m.piece==='b')bump(ns,color,'b',1,events);
+  if(m.piece==='q'&&m.captured)bump(ns,color,'q',1,events);
+  if(m.piece==='r'&&ns.skills[color].r.status==='mission'&&rookBlocks(state.fen,ns.fen,m,color))bump(ns,color,'r',1,events);
+  trackMove(ns,color,m);
+  normalize(ns);
+  ns.shields[opp(color)]=[];
+  kingTurn(ns,color,wasCheck,events);
+  autoAssignKing(ns,color,events);
+  ns.last={kind:'move',color:color,text:played.san,from:m.from,to:m.to};
+  ns.ply=state.ply+1;ns.events=events;
+  finishOver(ns,color);
+  return {ok:true,state:ns,events:events,move:played,fx:[]};
+ }
+
+ // ---------- Habilidades ----------
+ function isLastRank(color,rank){return color==='w'?rank===8:rank===1;}
+ // Simula una habilidad. Devuelve null si no es válida o dejaría al propio rey en jaque.
+ function simulate(state,color,type,target,promo){
+  var s=state.skills[color][type];
+  if(!s||s.status!=='assigned'||!s.sq)return null;
+  var P=parseFen(state.fen),fromI=sqIdx(s.sq),me=P.b[fromI],e=opp(color);
+  if(!me||me.type!==type||me.color!==color)return null;
+  var enemyShield=activeShields(state,color);
+  var removed=[],fx=[],shield=null,to=null,text='',resetHalf=false,promoted=false,needsPromo=false;
+  var tI=target?sqIdx(target):-1,tp=tI>=0?P.b[tI]:null;
+  function protectedSq(sq){return enemyShield.indexOf(sq)>=0;}
+  if(type==='p'){
+   var dir=color==='w'?-1:1,r0=fromI>>3,c0=fromI&7,r2=r0+2*dir,r1=r0+dir;
+   if(r2<0||r2>7)return null;
+   var mid=P.b[r1*8+c0],dst=P.b[r2*8+c0];
+   if(mid||dst)return null;
+   to=sqName(r2*8+c0);
+   if(target!==to)return null;
+   needsPromo=isLastRank(color,8-r2);
+   var pr=promo||'q';
+   if(needsPromo&&['q','r','b','n'].indexOf(pr)<0)return null;
+   P.b[fromI]=null;
+   P.b[r2*8+c0]={type:needsPromo?pr:'p',color:color};
+   promoted=needsPromo;
+   fx.push({kind:'dash',from:s.sq,to:to});
+   text='Impulso '+s.sq+'→'+to;resetHalf=true;
+  }else if(type==='n'){
+   if(tI<0||tp)return null;
+   P.b[fromI]=null;P.b[tI]={type:'n',color:color};
+   to=target;fx.push({kind:'teleport',from:s.sq,to:target});
+   text='Salto '+s.sq+'→'+target;
+  }else if(type==='b'){
+   if(tI<0||!tp||tp.color!==e||tp.type==='k'||protectedSq(target))return null;
+   var dr=(tI>>3)-(fromI>>3),dc=(tI&7)-(fromI&7);
+   if(Math.abs(dr)!==Math.abs(dc)||Math.abs(dr)<1||Math.abs(dr)>3)return null;
+   var sr=dr>0?1:-1,sc=dc>0?1:-1,k;
+   for(k=1;k<Math.abs(dr);k++){if(P.b[((fromI>>3)+sr*k)*8+(fromI&7)+sc*k])return null;}
+   P.b[tI]=null;removed.push(target);to=target;
+   fx.push({kind:'ray',from:s.sq,to:target});
+   text='Rayo '+s.sq+'⚡'+target;resetHalf=true;
+  }else if(type==='q'){
+   if(tI<0||!tp||tp.color!==e||tp.type==='k'||protectedSq(target))return null;
+   var tr=tI>>3,tc=tI&7,rr,cc,xi,xp;
+   for(rr=tr-1;rr<=tr+1;rr++)for(cc=tc-1;cc<=tc+1;cc++){
+    if(rr<0||rr>7||cc<0||cc>7)continue;
+    xi=rr*8+cc;xp=P.b[xi];
+    if(xp&&xp.color===e&&xp.type!=='k'&&!protectedSq(sqName(xi))){P.b[xi]=null;removed.push(sqName(xi));}
+   }
+   to=target;fx.push({kind:'boom',center:target,squares:removed.slice()});
+   text='Explosión '+target+(removed.length>1?' (+'+(removed.length-1)+')':'');resetHalf=true;
+  }else if(type==='r'){
+   if(tI<0||!tp||tp.color!==color||tp.type==='k')return null;
+   if((state.shields[color]||[]).indexOf(target)>=0)return null;
+   shield=[target];to=target;fx.push({kind:'shield',squares:[target]});
+   text='Escudo '+target;
+  }else if(type==='k'){
+   shield=[];
+   var kr=fromI>>3,kc=fromI&7,r,c2,ii,pp;
+   for(r=kr-1;r<=kr+1;r++)for(c2=kc-1;c2<=kc+1;c2++){
+    if(r<0||r>7||c2<0||c2>7||(r===kr&&c2===kc))continue;
+    ii=r*8+c2;pp=P.b[ii];
+    if(pp&&pp.color===color&&pp.type!=='k')shield.push(sqName(ii));
+   }
+   if(!shield.length)return null;
+   to=s.sq;fx.push({kind:'aura',center:s.sq,squares:shield.slice()});
+   text='Aura real';
+  }
+  P.turn=e;P.ep='-';
+  P.half=resetHalf?0:P.half+1;
+  if(color==='b')P.full++;
+  fixCast(P);
+  var fen=toFen(P);
+  if(inCheckFor(fen,color))return null;
+  return {fen:fen,removed:removed,fx:fx,shield:shield,to:to,text:text,promoted:promoted,needsPromo:needsPromo,from:s.sq};
+ }
+ // Opciones válidas de una habilidad: casillas objetivo y vista previa de cada una
+ function abilityOptions(state,color,type){
+  var s=state.skills[color][type];
+  if(state.over)return {ok:false,reason:'La partida ya terminó.',options:{}};
+  if(turnOf(state)!==color)return {ok:false,reason:'Solo puedes usarla en tu turno.',options:{}};
+  if(s.status!=='assigned')return {ok:false,reason:s.status==='unlocked'?'Primero asígnala a una pieza.':'Aún no has completado la misión.',options:{}};
+  var P=parseFen(state.fen),cands=[],i,x,opts={};
+  if(type==='p'){
+   var dir=color==='w'?-1:1,fi=sqIdx(s.sq),r2=(fi>>3)+2*dir;
+   if(r2>=0&&r2<=7)cands.push(sqName(r2*8+(fi&7)));
+  }else if(type==='n'){
+   for(i=0;i<64;i++){if(!P.b[i])cands.push(sqName(i));}
+  }else if(type==='b'||type==='q'){
+   for(i=0;i<64;i++){x=P.b[i];if(x&&x.color===opp(color)&&x.type!=='k')cands.push(sqName(i));}
+  }else if(type==='r'){
+   for(i=0;i<64;i++){x=P.b[i];if(x&&x.color===color&&x.type!=='k')cands.push(sqName(i));}
+  }else if(type==='k'){
+   cands.push(s.sq);
+  }
+  cands.forEach(function(t){
+   var sim=simulate(state,color,type,t,'q');
+   if(sim)opts[t]={removed:sim.removed,shield:sim.shield,to:sim.to,needsPromo:sim.needsPromo};
+  });
+  if(!Object.keys(opts).length){
+   var why={p:'El peón no tiene dos casillas libres delante, o la jugada dejaría a tu rey en jaque.',
+            n:'No hay ninguna casilla segura para el salto (tu rey quedaría en jaque).',
+            b:'No hay piezas enemigas al alcance del rayo (diagonal, hasta 3 casillas, sin obstáculos) o tu rey quedaría en jaque.',
+            r:'No se puede proteger ahora: tu rey está en jaque o no hay piezas aliadas disponibles.',
+            q:'No hay objetivos válidos: tu rey quedaría en jaque.',
+            k:'No hay piezas aliadas junto al rey, o tu rey está en jaque.'};
+   return {ok:false,reason:why[type],options:{}};
+  }
+  return {ok:true,options:opts};
+ }
+ function useAbility(state,color,type,target,promo){
+  var chk=abilityOptions(state,color,type);
+  if(!chk.ok)return fail(chk.reason);
+  if(!chk.options[target])return fail('Objetivo no válido.');
+  var sim=simulate(state,color,type,target,promo||'q');
+  if(!sim)return fail('Objetivo no válido.');
+  var ns=clone(state),events=[];
+  var wasCheck=inCheckFor(state.fen,color);
+  ns.fen=sim.fen;
+  var s=ns.skills[color][type];
+  // la habilidad se consume: la misión vuelve a estar disponible desde cero
+  s.status='mission';s.progress=0;s.sq=null;
+  normalize(ns);
+  ns.shields[opp(color)]=[];
+  ns.shields[color]=sim.shield?sim.shield.slice():[];
+  if(type!=='k')kingTurn(ns,color,wasCheck,events);
+  autoAssignKing(ns,color,events);
+  eng.load(ns.fen);
+  var suffix=eng.in_checkmate()?'#':(eng.in_check()?'+':'');
+  ns.last={kind:'ability',type:type,color:color,text:'✨'+sim.text+suffix,from:sim.from,to:sim.to,target:target};
+  ns.ply=state.ply+1;ns.events=events;
+  finishOver(ns,color);
+  return {ok:true,state:ns,events:events,fx:sim.fx,removed:sim.removed,type:type,color:color};
+ }
+
+ function candidates(state,color,type){
+  var P=parseFen(state.fen),out=[],i,x;
+  for(i=0;i<64;i++){x=P.b[i];if(x&&x.color===color&&x.type===type)out.push(sqName(i));}
+  return out;
+ }
+ function assign(state,color,type,sq){
+  var s=state.skills[color][type];
+  if(s.status!=='unlocked')return null;
+  if(candidates(state,color,type).indexOf(sq)<0)return null;
+  var ns=clone(state);
+  ns.skills[color][type].status='assigned';ns.skills[color][type].sq=sq;
+  return ns;
+ }
+ function board(state){
+  var P=parseFen(state.fen),rows=[],r,c;
+  for(r=0;r<8;r++){var row=[];for(c=0;c<8;c++)row.push(P.b[r*8+c]);rows.push(row);}
+  return rows;
+ }
+ function inCheck(state){return inCheckFor(state.fen,turnOf(state));}
+
+ return {TYPES:TYPES,TARGET:TARGET,INFO:INFO,newState:newState,legalMoves:legalMoves,playMove:playMove,
+  abilityOptions:abilityOptions,useAbility:useAbility,candidates:candidates,assign:assign,board:board,
+  inCheck:inCheck,turnOf:turnOf,kingSquare:kingSquare,parseFen:parseFen,toFen:toFen,inCheckFor:inCheckFor,opp:opp};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=BattleCore;
+
+// ====== Battle Skills (interfaz) ======
+const BT_KEY="ajedrez-local-battle-v1";
+const BT_ORDER=["p","n","b","r","q","k"];
+const BT_HINT={p:"toca la casilla de destino del peón.",n:"toca la casilla libre a la que saltará el caballo.",b:"toca la pieza enemiga que quieres eliminar.",
+ r:"toca la pieza aliada que quieres proteger.",q:"toca la pieza enemiga que explotará.",k:"se protegerán las piezas aliadas junto al rey."};
+const BT_RULES=["Cada tipo de pieza tiene una habilidad. Se desbloquea al completar su misión (el progreso se ve en la barra de cada jugador).",
+ "Al desbloquearla eliges qué pieza del mismo tipo la recibe, ahora o más tarde. Queda vinculada a esa pieza.",
+ "Usarla consume tu turno y solo se puede una vez; después la misión vuelve a empezar desde cero.",
+ "Ninguna habilidad captura al rey, deja a tu rey en jaque, evita un jaque mate ni se usa sin misión completada.",
+ "Los escudos no valen mientras el rival está en jaque. Los escudos también protegen de Rayo arcano y Explosión mágica.",
+ "Las habilidades no cuentan para las misiones. El ahogado y las tablas terminan la partida igual que en el ajedrez normal."];
+let bt=null,btQueue=[],btSheetOpen=false,btSheetOnClose=null,btToastTimer=null;
+
+function btSt(){return bt.states[bt.idx];}
+function btTurn(){return BattleCore.turnOf(btSt());}
+function btSave(){try{localStorage.setItem(BT_KEY,JSON.stringify({v:1,idx:bt.idx,states:bt.states}));}catch(e){}}
+function btRead(){
+ try{
+  const d=JSON.parse(localStorage.getItem(BT_KEY)||"null");
+  if(!d||d.v!==1||!Array.isArray(d.states)||!d.states.length||typeof d.idx!=="number"||d.idx<0||d.idx>=d.states.length)return null;
+  if(!d.states.every(s=>s&&typeof s.fen==="string"&&s.skills&&s.shields))return null;
+  return d;
+ }catch(e){return null;}
+}
+function btPieceAt(st,sq){const r=8-parseInt(sq.charAt(1),10),c="abcdefgh".indexOf(sq.charAt(0));return BattleCore.board(st)[r][c];}
+function btWho(color){return color==="w"?"las Blancas":"las Negras";}
+
+// ---------- Hojas (paneles inferiores) ----------
+function btOpenSheet(o){
+ btSheetOpen=true;btSheetOnClose=o.onClose||null;
+ let h='<div class="shtitle">'+(o.title||"")+'</div><div class="shbody">'+(o.html||"")+'</div>';
+ if(o.promo){h+='<div class="promorow" id="btPromoRow"></div>';}
+ h+='<div class="shbtns" id="btSheetBtns"></div>';
+ $("btSheetBody").innerHTML=h;
+ const box=$("btSheetBtns");
+ (o.buttons||[]).forEach(b=>{
+  const bt2=document.createElement("button");
+  bt2.className=b.cls||"secondary";bt2.innerHTML=b.t;
+  bt2.addEventListener("click",()=>{b.keepOpen?b.fn():btCloseSheet(b.fn);});
+  box.appendChild(bt2);
+ });
+ if(o.promo){
+  const row=$("btPromoRow");
+  ["q","r","b","n"].forEach(t=>{
+   const b=document.createElement("button");b.innerHTML=pieceSvg(o.promo,t);
+   b.addEventListener("click",()=>btCloseSheet(()=>o.onPromo(t),true));
+   row.appendChild(b);
+  });
+ }
+ $("btBackdrop").classList.add("show");$("btSheet").classList.add("show");
+ $("btSheet").scrollTop=0;
+}
+function btCloseSheet(after,skipOnClose){
+ $("btBackdrop").classList.remove("show");$("btSheet").classList.remove("show");
+ btSheetOpen=false;
+ const cb=btSheetOnClose;btSheetOnClose=null;
+ if(cb&&!skipOnClose)cb();
+ if(after)after();
+ if(!btSheetOpen)setTimeout(btNextQueued,60);
+}
+function btNextQueued(){
+ if(btSheetOpen||!bt)return;
+ const f=btQueue.shift();
+ if(f)f();
+}
+function btToast(msg){
+ const t=$("btToast");t.textContent=msg;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
+ if(btToastTimer)clearTimeout(btToastTimer);
+ btToastTimer=setTimeout(()=>t.classList.remove("show"),2700);
+}
+
+// ---------- Información de habilidades ----------
+function btSkillCardHtml(type){
+ const i=BattleCore.INFO[type];
+ return '<p><b>Misión:</b> '+i.mission+'</p><p><b>Habilidad:</b> '+i.ability+'</p>';
+}
+function btSkillSheet(color,type){
+ const st=btSt(),s=st.skills[color][type],info=BattleCore.INFO[type],tg=BattleCore.TARGET[type];
+ const mine=btTurn()===color&&!st.over;
+ let stateTxt="",btns=[];
+ if(s.status==="mission"){
+  stateTxt='<p>Misión en curso: <b>'+s.progress+' de '+tg+'</b></p><div class="shbar"><i style="width:'+Math.round(s.progress*100/tg)+'%"></i></div>';
+ }else if(s.status==="unlocked"){
+  stateTxt='<p>🎉 <b>¡Habilidad desbloqueada!</b> Aún no está asignada a ninguna pieza.</p>';
+  if(mine)btns.push({t:"⭐ Asignar a una pieza",cls:"",fn:()=>btAssignSheet(color,type)});
+  else stateTxt+='<p class="mut">Podrá asignarla en su turno.</p>';
+ }else{
+  stateTxt='<p>✅ <b>Lista para usar</b>. Vinculada a la pieza de <b>'+s.sq+'</b>.</p>';
+  if(mine)btns.push({t:"✨ Usar ahora",cls:"",fn:()=>btStartAbility(type)});
+  else stateTxt+='<p class="mut">Solo se puede usar en el turno de su dueño.</p>';
+ }
+ btns.push({t:"Cerrar",cls:"dim",fn:null});
+ btOpenSheet({title:pieceSvg(color,type)+info.name+' <span style="font-size:13px;color:#9fb3c2;font-weight:600">'+(color==="w"?"Blancas":"Negras")+'</span>',
+  html:btSkillCardHtml(type)+stateTxt,buttons:btns});
+}
+function btRulesSheet(){
+ let h='<ul style="margin:6px 0 10px 18px;padding:0;font-size:14px;line-height:1.45">';
+ BT_RULES.forEach(r=>{h+='<li style="margin:4px 0">'+r+'</li>';});
+ h+='</ul>';
+ BT_ORDER.forEach(t=>{const i=BattleCore.INFO[t];h+='<div style="margin:8px 0;padding:8px 10px;background:#2d4050;border-radius:10px"><b style="color:var(--gold)">'+i.name+'</b> <span class="mut">('+i.piece+')</span>'+btSkillCardHtml(t)+'</div>';});
+ btOpenSheet({title:"📖 Reglas de Battle Skills",html:h,buttons:[{t:"Entendido",cls:"",fn:null}]});
+}
+
+// ---------- Desbloqueo y asignación ----------
+function btUnlockPrompt(ev){
+ const info=BattleCore.INFO[ev.type];
+ playSound("unlock");
+ if(ev.auto){
+  btOpenSheet({title:pieceSvg(ev.color,ev.type)+"¡Misión completada!",
+   html:'<p><b>'+info.name+'</b> de '+btWho(ev.color)+' desbloqueada y asignada a su rey.</p>'+btSkillCardHtml(ev.type),
+   buttons:[{t:"¡Genial!",cls:"",fn:null}]});
+  return;
+ }
+ btOpenSheet({title:pieceSvg(ev.color,ev.type)+"¡Misión completada!",
+  html:'<p><b>'+info.name+'</b> desbloqueada para <b>'+btWho(ev.color)+'</b>.</p><p class="mut">Puedes asignarla ya a una pieza o guardarla para un momento estratégico.</p>',
+  buttons:[{t:"⭐ Asignar ahora",cls:"",fn:()=>btAssignSheet(ev.color,ev.type)},{t:"Guardar para después",cls:"dim",fn:null}]});
+}
+function btAssignSheet(color,type){
+ const st=btSt(),cands=BattleCore.candidates(st,color,type),info=BattleCore.INFO[type];
+ if(!cands.length){
+  btOpenSheet({title:pieceSvg(color,type)+info.name,html:'<p>No tienes ninguna pieza de este tipo ahora mismo. La habilidad queda guardada hasta que tengas una.</p>',buttons:[{t:"Entendido",cls:"",fn:null}]});
+  return;
+ }
+ bt.mode={kind:"assign",color,type,cands};btRender();
+ const btns=cands.map(sq=>({t:pieceSvg(color,type)+"<span>"+info.piece+" en "+sq+"</span>",cls:"candbtn",fn:()=>btAssign(color,type,sq)}));
+ btns.push({t:"Cancelar (asignar más tarde)",cls:"dim",fn:null});
+ btOpenSheet({title:pieceSvg(color,type)+"Elige la pieza",html:'<p>¿Qué '+info.piece.toLowerCase()+' recibirá <b>'+info.name+'</b>? Las piezas disponibles brillan en el tablero.</p>',buttons:btns,
+  onClose:()=>{if(bt.mode&&bt.mode.kind==="assign"){bt.mode=null;btRender();}}});
+}
+function btAssign(color,type,sq){
+ const ns=BattleCore.assign(btSt(),color,type,sq);
+ if(!ns){btToast("No se pudo asignar.");return;}
+ bt.states[bt.idx]=ns;bt.mode=null;btSave();btRender();playSound("ok");
+ btToast("✨ "+BattleCore.INFO[type].name+" asignada a la pieza de "+sq);
+}
+
+// ---------- Interacción con el tablero ----------
+function btClick(sq){
+ if(btSheetOpen||!bt)return;
+ const st=btSt();
+ if(st.over)return;
+ const turn=btTurn();
+ if(bt.mode&&bt.mode.kind==="assign"){
+  if(bt.mode.cands.indexOf(sq)>=0)btCloseSheet(()=>btAssign(bt.mode.color,bt.mode.type,sq),true);
+  return;
+ }
+ if(bt.mode&&bt.mode.kind==="ability"){
+  if(bt.mode.options[sq]){bt.mode.chosen=bt.mode.chosen===sq?null:sq;btRender();}
+  return;
+ }
+ const piece=btPieceAt(st,sq);
+ if(bt.selected){
+  const m=bt.possible.find(x=>x.to===sq);
+  if(m){btMakeMove(bt.selected,sq);return;}
+ }
+ if(piece&&piece.color===turn){bt.selected=sq;bt.possible=BattleCore.legalMoves(st).filter(m=>m.from===sq);}
+ else{bt.selected=null;bt.possible=[];}
+ btRender();
+}
+function btMakeMove(from,to){
+ const st=btSt(),mover=btTurn(),cand=bt.possible.find(x=>x.to===to);
+ const go=promo=>{
+  const res=BattleCore.playMove(st,{from,to,promotion:promo});
+  if(!res.ok){btToast(res.reason);return;}
+  const ns=res.state;
+  btCommit(res);
+  if(ns.over&&ns.over.result==="mate")playSound("mate");
+  else if(BattleCore.inCheck(ns))playSound("check");
+  else if(res.move.captured)playSound("capture");
+  else playSound("move");
+ };
+ if(cand&&cand.flags.indexOf("p")>=0){
+  btOpenSheet({title:"♟ Coronación",html:"<p>Elige en qué pieza se convierte tu peón.</p>",promo:mover,onPromo:go,buttons:[]});
+  return;
+ }
+ go(undefined);
+}
+function btCommit(res){
+ bt.states=bt.states.slice(0,bt.idx+1);bt.states.push(res.state);bt.idx++;
+ bt.selected=null;bt.possible=[];bt.mode=null;
+ btSave();btRender();
+ const hasFx=res.fx&&res.fx.length;
+ if(hasFx)btPlayFx(res);
+ (res.events||[]).filter(e=>e.kind==="unlock").forEach(ev=>btQueue.push(()=>btUnlockPrompt(ev)));
+ if(res.state.over){
+  const o=res.state.over;
+  btQueue.push(()=>btOpenSheet({title:o.result==="mate"?"♛ ¡Jaque mate!":"🤝 Tablas",
+   html:o.result==="mate"?'<p>Ganan <b>'+(o.winner==="w"?"las Blancas":"las Negras")+'</b>.</p>':'<p>'+o.reason+'.</p>',
+   buttons:[{t:"▶ Nueva partida",cls:"",fn:btNew},{t:"Ver el tablero",cls:"dim",fn:null}]}));
+ }
+ setTimeout(btNextQueued,hasFx?1100:350);
+}
+
+// ---------- Habilidades: selección de objetivo y confirmación ----------
+function btStartAbility(type){
+ const st=btSt(),color=btTurn();
+ const info=BattleCore.abilityOptions(st,color,type);
+ if(!info.ok){btToast(info.reason);return;}
+ const keys=Object.keys(info.options);
+ bt.selected=null;bt.possible=[];
+ bt.mode={kind:"ability",type,color,options:info.options,chosen:keys.length===1?keys[0]:null};
+ btRender();
+}
+function btCancelAbility(){bt.mode=null;btRender();}
+function btExecAbility(){
+ const m=bt.mode;
+ if(!m||m.kind!=="ability"||!m.chosen)return;
+ const opt=m.options[m.chosen];
+ const run=promo=>{
+  const res=BattleCore.useAbility(btSt(),m.color,m.type,m.chosen,promo);
+  if(!res.ok){btToast(res.reason);bt.mode=null;btRender();return;}
+  btCommit(res);
+  if(res.state.over&&res.state.over.result==="mate")setTimeout(()=>playSound("mate"),700);
+ };
+ if(opt.needsPromo){
+  btOpenSheet({title:"♟ Coronación",html:"<p>El peón llega a la última fila. Elige su nueva pieza.</p>",promo:m.color,onPromo:run,buttons:[]});
+  return;
+ }
+ run(undefined);
+}
+
+// ---------- Efectos visuales y sonoros ----------
+function btBox(sq){return {c:"abcdefgh".indexOf(sq.charAt(0)),r:8-parseInt(sq.charAt(1),10)};}
+function btFxSq(sq,cls,ms,scale){
+ const b=btBox(sq),d=document.createElement("div");
+ d.className="fxsq "+cls;d.style.left=(b.c*12.5)+"%";d.style.top=(b.r*12.5)+"%";
+ $("btFx").appendChild(d);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},ms||900);
+ return d;
+}
+function btFxLine(from,to,cls,cls2){
+ const a=btBox(from),b=btBox(to);
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 8 8");svg.setAttribute("class","fxsvg");
+ let h='<line class="'+cls+'" x1="'+(a.c+.5)+'" y1="'+(a.r+.5)+'" x2="'+(b.c+.5)+'" y2="'+(b.r+.5)+'"/>';
+ if(cls2)h+='<line class="'+cls2+'" x1="'+(a.c+.5)+'" y1="'+(a.r+.5)+'" x2="'+(b.c+.5)+'" y2="'+(b.r+.5)+'"/>';
+ svg.innerHTML=h;$("btFx").appendChild(svg);setTimeout(()=>{if(svg.parentNode)svg.parentNode.removeChild(svg);},900);
+}
+function btPop(sq){
+ const b=btBox(sq),el=$("btBoard").children[b.r*8+b.c];
+ if(el){el.classList.add("pop");}
+}
+function btPlayFx(res){
+ const type=res.type;
+ const snd={p:"dash",n:"tele",b:"ray",r:"shieldfx",q:"boom",k:"aura"}[type];
+ if(snd)playSound(snd);
+ res.fx.forEach(f=>{
+  if(f.kind==="dash"){btFxLine(f.from,f.to,"fxdash");btPop(f.to);}
+  else if(f.kind==="teleport"){btFxSq(f.from,"fxflash",700);btFxSq(f.to,"fxflash",700);btPop(f.to);}
+  else if(f.kind==="ray"){btFxLine(f.from,f.to,"fxray","fxray2");btFxSq(f.to,"fxburst",800);}
+  else if(f.kind==="boom"){
+   f.squares.forEach(s=>btFxSq(s,"fxburst",900));
+   const w=$("btBoard");w.classList.remove("boardshake");void w.offsetWidth;w.classList.add("boardshake");
+   try{if(navigator.vibrate)navigator.vibrate(70);}catch(e){}
+  }
+  else if(f.kind==="shield"){f.squares.forEach(s=>btFxSq(s,"fxring",1000));}
+  else if(f.kind==="aura"){btFxSq(f.center,"fxaura",1200);f.squares.forEach(s=>btFxSq(s,"fxring",1000));}
+ });
+}
+
+// ---------- Dibujo ----------
+const BT_SPARK='<svg class="bdg" viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="#ffd54a" stroke="#a8740c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const BT_SHIELD='<svg class="shd" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z" fill="#4ec9ff" stroke="#0a5d86" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function btRenderBoard(){
+ const st=btSt(),pos=BattleCore.board(st),turn=btTurn(),board=$("btBoard");
+ board.innerHTML="";
+ const shielded={},assigned={};
+ ["w","b"].forEach(c=>{
+  st.shields[c].forEach(s=>{shielded[s]=1;});
+  BT_ORDER.forEach(t=>{const s=st.skills[c][t];if(s.status==="assigned"&&s.sq)assigned[s.sq]=1;});
+ });
+ const mode=bt.mode;
+ let preview={removed:[],shield:[],to:null};
+ if(mode&&mode.kind==="ability"&&mode.chosen){const o=mode.options[mode.chosen];preview={removed:o.removed||[],shield:o.shield||[],to:o.to||null};}
+ const lk=st.last;
+ const checkSq=(!st.over&&BattleCore.inCheck(st))?BattleCore.kingSquare(st.fen,turn):null;
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const name="abcdefgh"[c]+(8-r),sq=document.createElement("div"),p=pos[r][c];
+  sq.className="square "+((r+c)%2===0?"light":"dark");
+  if(lk&&(lk.from===name||lk.to===name))sq.classList.add("last");
+  if(checkSq===name)sq.classList.add("incheck");
+  if(bt.selected===name)sq.classList.add("selected");
+  if(shielded[name])sq.classList.add("shielded");
+  const mv=bt.possible.find(m=>m.to===name);
+  if(mv)sq.classList.add(mv.captured||mv.flags.indexOf("e")>=0?"capture":"target");
+  if(mode&&mode.kind==="assign"&&mode.cands.indexOf(name)>=0)sq.classList.add("cand");
+  if(mode&&mode.kind==="ability"){
+   if(mode.options[name]){sq.classList.add("atarget");if(p)sq.classList.add("occ");if(Object.keys(mode.options).length>20)sq.classList.add("lite");}
+   if(mode.chosen){
+    if(preview.removed.indexOf(name)>=0)sq.classList.add("apreview");
+    else if(preview.shield.indexOf(name)>=0)sq.classList.add("apreview-s");
+    else if(mode.type==="n"&&name===mode.chosen)sq.classList.add("apreview-to");
+    else if(mode.type==="p"&&name===mode.chosen)sq.classList.add("apreview-to");
+   }
+  }
+  let h="";
+  if(p)h+=pieceSvg(p.color,p.type);
+  if(assigned[name])h+=BT_SPARK;
+  if(shielded[name])h+=BT_SHIELD;
+  sq.innerHTML=h;
+  sq.addEventListener("click",()=>btClick(name));
+  board.appendChild(sq);
+ }
+}
+function btRenderBars(){
+ const st=btSt(),turn=btTurn(),over=!!st.over;
+ ["w","b"].forEach(color=>{
+  const bar=$(color==="w"?"btBarW":"btBarB");bar.innerHTML="";
+  BT_ORDER.forEach(t=>{
+   const s=st.skills[color][t],tg=BattleCore.TARGET[t],chip=document.createElement("button");
+   chip.className="chip "+s.status+(s.status==="assigned"&&turn===color&&!over?" ready":"");
+   chip.style.setProperty("--p",Math.round(s.progress*100/tg)+"%");
+   const label=s.status==="mission"?s.progress+"/"+tg:(s.status==="unlocked"?"★":"✓");
+   chip.innerHTML=pieceSvg(color,t)+"<span>"+label+"</span>";
+   chip.addEventListener("click",()=>{if(btSheetOpen)return;btSkillSheet(color,t);});
+   bar.appendChild(chip);
+  });
+  $(color==="w"?"btWrapW":"btWrapB").classList.toggle("active",turn===color&&!over);
+ });
+}
+function btRenderBanner(){
+ const b=$("btBanner"),st=btSt(),mode=bt.mode;
+ if(mode&&mode.kind==="ability"){
+  const info=BattleCore.INFO[mode.type],n=Object.keys(mode.options).length;
+  b.style.display="";
+  b.innerHTML='<div class="bantxt">✨ <b>'+info.name+'</b>: '+(mode.chosen?"¿Confirmas la acción?":BT_HINT[mode.type])+'</div><div class="banbtns"><button id="banOk" '+(mode.chosen?"":"disabled")+'>Confirmar</button><button id="banNo" class="dim">Cancelar</button></div>';
+  $("banOk").addEventListener("click",btExecAbility);$("banNo").addEventListener("click",btCancelAbility);
+  return;
+ }
+ if(mode&&mode.kind==="assign"){
+  b.style.display="";b.innerHTML='<div class="bantxt">⭐ Toca una pieza que brilla para asignarle la habilidad.</div>';
+  return;
+ }
+ const turn=btTurn();
+ if(bt.selected&&!st.over){
+  let type=null;
+  BT_ORDER.forEach(t=>{const s=st.skills[turn][t];if(s.status==="assigned"&&s.sq===bt.selected)type=t;});
+  if(type){
+   b.style.display="";
+   b.innerHTML='<div class="bantxt">✨ Esta pieza tiene <b>'+BattleCore.INFO[type].name+'</b></div><div class="banbtns"><button id="banUse">Usar habilidad</button></div>';
+   $("banUse").addEventListener("click",()=>btStartAbility(type));
+   return;
+  }
+ }
+ b.style.display="none";b.innerHTML="";
+}
+function btStatusText(){
+ const st=btSt();
+ if(st.over){
+  if(st.over.result==="mate")return "♛ ¡JAQUE MATE! Ganan las "+(st.over.winner==="w"?"BLANCAS":"NEGRAS");
+  return "🤝 Tablas: "+st.over.reason;
+ }
+ const t=btTurn();
+ return (t==="w"?"⚪ Turno de las Blancas":"⚫ Turno de las Negras")+(BattleCore.inCheck(st)?" — ¡JAQUE!":"");
+}
+function btRenderHistory(){
+ let out="";
+ for(let i=1;i<=bt.idx;i++){
+  const t=bt.states[i].last?bt.states[i].last.text:"";
+  if((i-1)%2===0)out+=((i-1)/2+1)+". ";
+  out+=t+" ";
+ }
+ const el=$("btHistory");el.textContent=out||"Todavía no hay movimientos.";el.scrollTop=el.scrollHeight;
+}
+function btRender(){
+ if(!bt)return;
+ btRenderBoard();btRenderBars();btRenderBanner();
+ $("btStatus").textContent=btStatusText();
+ btRenderHistory();
+ $("btUndo").disabled=bt.idx<=0;
+ $("btRedo").disabled=bt.idx>=bt.states.length-1;
+}
+
+// ---------- Partida: nueva, continuar, deshacer, rehacer ----------
+function btReset(){bt.selected=null;bt.possible=[];bt.mode=null;btQueue=[];}
+function btNew(){
+ bt={states:[BattleCore.newState()],idx:0,selected:null,possible:[],mode:null};
+ btQueue=[];btSave();showScreen("battle");btRender();
+}
+function btContinue(){
+ const d=btRead();if(!d)return;
+ bt={states:d.states,idx:d.idx,selected:null,possible:[],mode:null};
+ btQueue=[];showScreen("battle");btRender();
+}
+function btUndo(){
+ if(!bt||bt.idx<=0||btSheetOpen)return;
+ bt.idx--;btReset();btSave();btRender();playSound("move");
+}
+function btRedo(){
+ if(!bt||bt.idx>=bt.states.length-1||btSheetOpen)return;
+ bt.idx++;btReset();btSave();btRender();playSound("move");
+}
+function openBattleIntro(){
+ const box=$("btCards");box.innerHTML="";
+ BT_ORDER.forEach(t=>{
+  const i=BattleCore.INFO[t],c=document.createElement("div");c.className="skcard";
+  c.innerHTML=pieceSvg("w",t)+'<div><b>'+i.name+'</b> <span class="skp">('+i.piece+')</span><p><u>Misión:</u> '+i.mission+'</p><p><u>Habilidad:</u> '+i.ability+'</p></div>';
+  box.appendChild(c);
+ });
+ let h='<h4>Reglas básicas</h4><ul style="margin:0;padding-left:0">';
+ BT_RULES.forEach(r=>{h+='<li>'+r+'</li>';});
+ $("btRules").innerHTML=h+'</ul>';
+ $("btContBtn").style.display=btRead()?"":"none";
+ showScreen("battleIntro");
+}
+$("battleBtn").addEventListener("click",openBattleIntro);
+$("btIntroBack").addEventListener("click",()=>showScreen("mode"));
+$("btNewBtn").addEventListener("click",()=>{if(btRead()&&!confirm("Hay una partida de Battle Skills guardada. ¿Empezar una nueva y borrarla?"))return;btNew();});
+$("btContBtn").addEventListener("click",btContinue);
+$("btUndo").addEventListener("click",btUndo);
+$("btRedo").addEventListener("click",btRedo);
+$("btRulesBtn").addEventListener("click",()=>{if(!btSheetOpen)btRulesSheet();});
+$("btRestart").addEventListener("click",()=>{if(btSheetOpen)return;if(bt.idx>0&&!btSt().over&&!confirm("¿Reiniciar la partida de Battle Skills?"))return;btNew();});
+$("btMenu").addEventListener("click",()=>{if(btSheetOpen)return;btSave();openBattleIntro();});
+$("btBackdrop").addEventListener("click",()=>{
+ // Las hojas informativas se pueden cerrar tocando fuera; las de decisión (coronación) no.
+ if(btSheetOpen&&!$("btPromoRow"))btCloseSheet();
+});
 let installPrompt;
 let reloadingForUpdate=false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});

@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – VERSIÓN 11
+AJEDREZ LOCAL – VERSIÓN 12
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -61,5 +61,19 @@ V11: NIVELES DE LA COMPUTADORA RECALIBRADOS
 - Fácil: para aprender, comete muchos errores. Medio: para jugar relajado. Difícil: juega bien pero también puede equivocarse.
 - Piensa más rápido (menos de 1 segundo).
 - En la pantalla de dificultad ahora aparece una descripción de cada nivel.
+
+AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
+
+
+V12: NUEVO MODO "BATTLE SKILLS" (Jugar > Battle Skills)
+Ajedrez para 2 jugadores con una habilidad especial por tipo de pieza. Cada habilidad se desbloquea completando una misión, se asigna a una pieza (ahora o más tarde), se usa una sola vez y consume el turno. Al usarla, la misión vuelve a empezar.
+- Peón: Segundo impulso (avanza 2 casillas libres). Misión: avanzar 5 casillas con peones.
+- Caballo: Salto fantasma (teletransporte a una casilla libre). Misión: 3 capturas con caballos.
+- Alfil: Rayo arcano (elimina una pieza enemiga en diagonal a máx. 3 casillas). Misión: 5 movimientos con alfiles.
+- Torre: Escudo protector (una pieza aliada no puede ser capturada el siguiente turno enemigo). Misión: bloquear 3 ataques con la torre.
+- Reina: Explosión mágica (elimina una pieza enemiga y las adyacentes). Misión: 3 capturas con la reina.
+- Rey: Aura real (protege a las piezas aliadas pegadas al rey). Misión: sobrevivir 10 turnos propios sin recibir jaque.
+Reglas de seguridad: ninguna habilidad captura al rey, deja a tu rey en jaque ni evita un jaque mate; los escudos no valen si el rival está en jaque. El motor de ajedrez comprueba la legalidad después de cada efecto.
+Deshacer/Rehacer conservan el estado de las habilidades y la partida se guarda sola (Continuar partida).
 
 AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
