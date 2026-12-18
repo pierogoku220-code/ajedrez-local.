@@ -193,7 +193,7 @@ button.dim{background:#344b5d}
 .fxaura{border-radius:50%;border:5px solid #ffd54a;box-shadow:0 0 22px #ffd54a,inset 0 0 22px #ffd54a88;width:37.5%;height:37.5%;animation:aura 1.1s ease-out forwards}
 @keyframes aura{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.7);opacity:0}}
 .boardshake{animation:shake .4s}
-#btHistory{order:7}
+#btStatus{order:1}.btboardwrap{order:3}#btBanner{order:5}.btbtns{order:6}#battleScreen .history-title{order:7}#btHistory{order:8}
 .atarget.lite{box-shadow:none}
 .atarget.lite::after{width:20%;height:20%}
 </style>
@@ -254,7 +254,7 @@ button.dim{background:#344b5d}
  <button class="midbtn secondary" id="continueBtn" style="display:none">↺ Continuar partida</button>
  <button id="installBtn" class="midbtn install">＋ Instalar app</button>
  <button id="updateBtn" class="midbtn dim">↻ Buscar actualizaciones</button>
- <div class="ver">Versión 12</div>
+ <div class="ver">Versión 13</div>
 </section>
 
 <!-- ELEGIR MODO -->
@@ -332,7 +332,16 @@ button.dim{background:#344b5d}
 <!-- BATTLE SKILLS: PRESENTACIÓN -->
 <section id="battleIntroScreen" class="screen">
  <h2>⚔️ Battle Skills</h2>
- <p class="sub">Ajedrez con misiones y habilidades · 2 jugadores</p>
+ <p class="sub">Ajedrez con misiones y habilidades</p>
+ <p class="sub" style="margin:2px 0 0">Rival</p>
+ <div class="chips" id="btVsChips"><button data-v="two">👥 Dos jugadores</button><button data-v="ai">🤖 Contra la IA</button></div>
+ <div id="btAiOpts" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%">
+  <p class="sub" style="margin:2px 0 0">Dificultad</p>
+  <div class="chips" id="btLevelChips"><button data-v="easy">Fácil</button><button data-v="medium">Medio</button><button data-v="hard">Difícil</button></div>
+  <p class="sub" id="btLevelDesc" style="min-height:20px;margin:0"></p>
+  <p class="sub" style="margin:2px 0 0">Tu color</p>
+  <div class="chips" id="btColorChips"><button data-v="w">⚪ Blancas</button><button data-v="b">⚫ Negras</button><button data-v="r">🎲 Azar</button></div>
+ </div>
  <button class="bigbtn" id="btNewBtn">▶ Nueva partida</button>
  <button class="midbtn secondary" id="btContBtn" style="display:none">↺ Continuar partida</button>
  <button class="midbtn secondary" id="btIntroBack">← Volver</button>
@@ -343,9 +352,9 @@ button.dim{background:#344b5d}
 <!-- BATTLE SKILLS: PARTIDA -->
 <section id="battleScreen" class="screen">
  <div class="btstatus" id="btStatus"></div>
- <div class="skwrap" id="btWrapB"><div class="sktitle">⚫ NEGRAS</div><div class="skillbar" id="btBarB"></div></div>
+ <div class="skwrap" id="btWrapB"><div class="sktitle" id="btTitleB">⚫ NEGRAS</div><div class="skillbar" id="btBarB"></div></div>
  <div class="btboardwrap"><div id="btBoard" aria-label="Tablero Battle Skills"></div><div id="btFx"></div></div>
- <div class="skwrap" id="btWrapW"><div class="sktitle">⚪ BLANCAS</div><div class="skillbar" id="btBarW"></div></div>
+ <div class="skwrap" id="btWrapW"><div class="sktitle" id="btTitleW">⚪ BLANCAS</div><div class="skillbar" id="btBarW"></div></div>
  <div class="btbanner" id="btBanner" style="display:none"></div>
  <div class="btbtns">
   <button id="btUndo" class="secondary">↶ Deshacer</button>
@@ -469,8 +478,8 @@ document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
 // ====== Configuración de la partida ======
 const setup={mode:"two",level:"medium",choice:"w",human:"w"};
 const LEVEL_NAMES={easy:"Fácil",medium:"Medio",hard:"Difícil"};
-const LEVEL_MS={easy:250,medium:400,hard:800};
-const LEVEL_DESC={easy:"Ideal para aprender: comete muchos errores.",medium:"Para jugar relajado: a veces se le escapan jugadas.",hard:"Juega bien, pero también puede equivocarse."};
+const LEVEL_MS={easy:250,medium:450,hard:800};
+const LEVEL_DESC={easy:"Para aprender: no regala piezas, pero no ve las trampas.",medium:"Para jugar relajado: ve las amenazas cercanas.",hard:"Juega con solidez, aunque no calcula muy lejos."};
 function cpuColor(){return setup.human==="w"?"b":"w";}
 function isCpu(){return setup.mode==="cpu";}
 
@@ -549,14 +558,14 @@ function refreshHome(){$("continueBtn").style.display=readSave()?"":"none";}
 
 // ====== Computadora (corre en un Worker para no congelar la pantalla) ======
 let aiToken=0,aiBusy=false,worker=null,workerFailed=false,reqId=0,pendingReq=false,curArgs=null,curResolve=null;
-function computeHere(a,resolve){setTimeout(()=>{try{resolve(new Chess(a.fen).best_move(a.level,a.ms));}catch(e){resolve(null);}},30);}
+function computeHere(a,resolve){setTimeout(()=>{try{resolve(a.cmd==="rank"?new Chess().rank_fens(a.items,a.depth,a.ms):new Chess(a.fen).best_move(a.level,a.ms));}catch(e){resolve(null);}},30);}
 async function getWorker(){
  if(worker)return worker;
  if(workerFailed||typeof Worker==="undefined"||typeof fetch==="undefined")return null;
  try{
   const r=await fetch("./chess.min.js");
   const src=await r.text();
-  const code=src+"\nonmessage=function(e){var d=e.data;try{var g=new Chess(d.fen);postMessage({id:d.id,move:g.best_move(d.level,d.ms)});}catch(err){postMessage({id:d.id,move:null});}};";
+  const code=src+"\nonmessage=function(e){var d=e.data;try{if(d.cmd==='rank'){postMessage({id:d.id,move:new Chess().rank_fens(d.items,d.depth,d.ms)});}else{var g=new Chess(d.fen);postMessage({id:d.id,move:g.best_move(d.level,d.ms)});}}catch(err){postMessage({id:d.id,move:null});}};";
   const w=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
   w.onerror=()=>{
    workerFailed=true;worker=null;pendingReq=false;
@@ -565,9 +574,10 @@ async function getWorker(){
   worker=w;return w;
  }catch(e){workerFailed=true;return null;}
 }
-function requestMove(fen,level,ms){
+function requestMove(fen,level,ms){return requestJob({fen,level,ms});}
+function requestRank(items,depth,ms){return requestJob({cmd:"rank",items,depth,ms});}
+function requestJob(a){
  return new Promise(async resolve=>{
-  const a={fen,level,ms};
   const w=await getWorker();
   if(!w){computeHere(a,resolve);return;}
   const id=++reqId;
@@ -579,7 +589,7 @@ function requestMove(fen,level,ms){
    resolve(e.data.move||null);
   };
   w.addEventListener("message",onmsg);
-  w.postMessage({id,fen,level,ms});
+  w.postMessage(Object.assign({id},a));
  });
 }
 function cancelAI(){
@@ -1426,7 +1436,7 @@ const BattleCore=(function(){
   }
   cands.forEach(function(t){
    var sim=simulate(state,color,type,t,'q');
-   if(sim)opts[t]={removed:sim.removed,shield:sim.shield,to:sim.to,needsPromo:sim.needsPromo};
+   if(sim)opts[t]={removed:sim.removed,shield:sim.shield,to:sim.to,needsPromo:sim.needsPromo,fen:sim.fen};
   });
   if(!Object.keys(opts).length){
    var why={p:'El peón no tiene dos casillas libres delante, o la jugada dejaría a tu rey en jaque.',
@@ -1489,6 +1499,111 @@ const BattleCore=(function(){
   inCheck:inCheck,turnOf:turnOf,kingSquare:kingSquare,parseFen:parseFen,toFen:toFen,inCheckFor:inCheckFor,opp:opp};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=BattleCore;
+/* ===== BATTLE SKILLS · IA =====
+   La IA construye una lista de acciones legales (jugadas normales + habilidades que puede usar ahora),
+   las puntúa con el motor de ajedrez (búsqueda) y elige con el mismo modelo de errores humanos que la IA normal.
+   Como las candidatas salen del núcleo de reglas, la IA nunca puede hacer algo ilegal. */
+const BattleAI=(function(){
+ 'use strict';
+ var CFG={
+  easy:  {depth:0,ms:300, mate1:0.85,keep:4},
+  medium:{depth:1,ms:600, mate1:1,   keep:5},
+  hard:  {depth:2,ms:1000,mate1:1,   keep:6}
+ };
+ var ABILITY_BONUS=10;
+ function cfg(level){return CFG[level]||CFG.medium;}
+ function buildCandidates(state,color){
+  var items=[],meta=[],eng=new Chess();
+  BattleCore.legalMoves(state).forEach(function(m){
+   eng.load(state.fen);
+   if(!eng.move({from:m.from,to:m.to,promotion:m.promotion}))return;
+   items.push({fen:eng.fen(),reply:[]});
+   meta.push({kind:'move',from:m.from,to:m.to,promotion:m.promotion||undefined,bonus:0});
+  });
+  BattleCore.TYPES.forEach(function(t){
+   var o=BattleCore.abilityOptions(state,color,t);
+   if(!o.ok)return;
+   Object.keys(o.options).forEach(function(sq){
+    var op=o.options[sq];
+    items.push({fen:op.fen,reply:op.shield||[]});
+    meta.push({kind:'ability',type:t,target:sq,promotion:op.needsPromo?'q':undefined,bonus:ABILITY_BONUS});
+   });
+  });
+  return {items:items,meta:meta};
+ }
+ // Si hay muchos saltos del caballo, se quedan solo los más prometedores (puntuación rápida)
+ function knightIndexes(meta){
+  var out=[];
+  meta.forEach(function(m,i){if(m.kind==='ability'&&m.type==='n')out.push(i);});
+  return out;
+ }
+ function prune(cand,quickRanks,keep){
+  var idx=knightIndexes(cand.meta);
+  if(idx.length<=keep)return cand;
+  var order=idx.slice().sort(function(a,b){return quickRanks[b].score-quickRanks[a].score;});
+  var drop={};
+  order.slice(keep).forEach(function(i){drop[i]=1;});
+  var items=[],meta=[];
+  cand.items.forEach(function(it,i){if(!drop[i]){items.push(it);meta.push(cand.meta[i]);}});
+  return {items:items,meta:meta};
+ }
+ // rank(items,depth,ms) puede ser síncrona (pruebas) o asíncrona (interfaz): decide() la espera siempre
+ async function decide(state,color,level,rank){
+  var c=cfg(level),cand=buildCandidates(state,color);
+  if(!cand.items.length)return null;
+  var kn=knightIndexes(cand.meta);
+  if(kn.length>c.keep+2){
+   var sub=kn.map(function(i){return cand.items[i];});
+   var q=await rank(sub,0,250);
+   var quick=[];kn.forEach(function(i,k){quick[i]=q[k];});
+   cand=prune(cand,quick,c.keep);
+  }
+  var ranks=await rank(cand.items,c.depth,c.ms);
+  var scored=[],mates=[];
+  cand.meta.forEach(function(m,i){
+   var r=ranks[i];
+   if(r.mate)mates.push(m);
+   scored.push({m:m,s:r.score+m.bonus});
+  });
+  if(mates.length&&Math.random()<c.mate1)return mates[Math.floor(Math.random()*mates.length)];
+  var pick=new Chess().pick_level(level,scored);
+  return pick.m;
+ }
+ // Qué pieza recibe la habilidad cuando la IA desbloquea una misión
+ function pickPiece(state,color,type){
+  var cands=BattleCore.candidates(state,color,type);
+  if(!cands.length)return null;
+  var board=BattleCore.board(state);
+  function rc(sq){return {r:8-parseInt(sq.charAt(1),10),c:'abcdefgh'.indexOf(sq.charAt(0))};}
+  function center(sq){var x=rc(sq);return Math.abs(3.5-x.r)+Math.abs(3.5-x.c);}
+  if(type==='n'){// el caballo peor colocado: será el que se teletransporte
+   return cands.slice().sort(function(a,b){return center(b)-center(a);})[0];
+  }
+  if(type==='p'){
+   var dir=color==='w'?-1:1,best=null,bestAdv=-1;
+   cands.forEach(function(sq){
+    var x=rc(sq),r2=x.r+2*dir,r1=x.r+dir;
+    if(r2<0||r2>7||board[r1][x.c]||board[r2][x.c])return;
+    var adv=color==='w'?7-x.r:x.r;
+    if(adv>bestAdv){bestAdv=adv;best=sq;}
+   });
+   return best||cands[0];
+  }
+  return cands[0];
+ }
+ function assignPending(state,color){
+  var s=state;
+  BattleCore.TYPES.forEach(function(t){
+   if(s.skills[color][t].status==='unlocked'){
+    var sq=pickPiece(s,color,t);
+    if(sq){var n=BattleCore.assign(s,color,t,sq);if(n)s=n;}
+   }
+  });
+  return s;
+ }
+ return {decide:decide,pickPiece:pickPiece,assignPending:assignPending,cfg:cfg};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=BattleAI;
 
 // ====== Battle Skills (interfaz) ======
 const BT_KEY="ajedrez-local-battle-v1";
@@ -1502,10 +1617,16 @@ const BT_RULES=["Cada tipo de pieza tiene una habilidad. Se desbloquea al comple
  "Los escudos no valen mientras el rival está en jaque. Los escudos también protegen de Rayo arcano y Explosión mágica.",
  "Las habilidades no cuentan para las misiones. El ahogado y las tablas terminan la partida igual que en el ajedrez normal."];
 let bt=null,btQueue=[],btSheetOpen=false,btSheetOnClose=null,btToastTimer=null;
+const btSetup={vs:"two",level:"medium",choice:"w"};
+let btAiToken=0,btAiBusy=false;
+function btIsAi(){return !!bt&&bt.vs==="ai";}
+function btAiColor(){return bt.human==="w"?"b":"w";}
+function btAiTurn(){return btIsAi()&&!btSt().over&&btTurn()===btAiColor();}
+function btCanAct(color){return btTurn()===color&&!btSt().over&&(!btIsAi()||color===bt.human);}
 
 function btSt(){return bt.states[bt.idx];}
 function btTurn(){return BattleCore.turnOf(btSt());}
-function btSave(){try{localStorage.setItem(BT_KEY,JSON.stringify({v:1,idx:bt.idx,states:bt.states}));}catch(e){}}
+function btSave(){try{localStorage.setItem(BT_KEY,JSON.stringify({v:1,idx:bt.idx,states:bt.states,vs:bt.vs,level:bt.level,human:bt.human}));}catch(e){}}
 function btRead(){
  try{
   const d=JSON.parse(localStorage.getItem(BT_KEY)||"null");
@@ -1553,7 +1674,7 @@ function btCloseSheet(after,skipOnClose){
 function btNextQueued(){
  if(btSheetOpen||!bt)return;
  const f=btQueue.shift();
- if(f)f();
+ if(f){f();if(!btSheetOpen&&btQueue.length)setTimeout(btNextQueued,120);}
 }
 function btToast(msg){
  const t=$("btToast");t.textContent=msg;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
@@ -1568,14 +1689,14 @@ function btSkillCardHtml(type){
 }
 function btSkillSheet(color,type){
  const st=btSt(),s=st.skills[color][type],info=BattleCore.INFO[type],tg=BattleCore.TARGET[type];
- const mine=btTurn()===color&&!st.over;
+ const mine=btCanAct(color);
  let stateTxt="",btns=[];
  if(s.status==="mission"){
   stateTxt='<p>Misión en curso: <b>'+s.progress+' de '+tg+'</b></p><div class="shbar"><i style="width:'+Math.round(s.progress*100/tg)+'%"></i></div>';
  }else if(s.status==="unlocked"){
   stateTxt='<p>🎉 <b>¡Habilidad desbloqueada!</b> Aún no está asignada a ninguna pieza.</p>';
   if(mine)btns.push({t:"⭐ Asignar a una pieza",cls:"",fn:()=>btAssignSheet(color,type)});
-  else stateTxt+='<p class="mut">Podrá asignarla en su turno.</p>';
+  else stateTxt+='<p class="mut">'+(btIsAi()&&color===btAiColor()?'La IA decide cuándo asignarla.':'Podrá asignarla en su turno.')+'</p>';
  }else{
   stateTxt='<p>✅ <b>Lista para usar</b>. Vinculada a la pieza de <b>'+s.sq+'</b>.</p>';
   if(mine)btns.push({t:"✨ Usar ahora",cls:"",fn:()=>btStartAbility(type)});
@@ -1631,6 +1752,7 @@ function btClick(sq){
  if(btSheetOpen||!bt)return;
  const st=btSt();
  if(st.over)return;
+ if(btIsAi()&&btTurn()!==bt.human)return;
  const turn=btTurn();
  if(bt.mode&&bt.mode.kind==="assign"){
   if(bt.mode.cands.indexOf(sq)>=0)btCloseSheet(()=>btAssign(bt.mode.color,bt.mode.type,sq),true);
@@ -1649,6 +1771,13 @@ function btClick(sq){
  else{bt.selected=null;bt.possible=[];}
  btRender();
 }
+function btSoundFor(res){
+ const ns=res.state;
+ if(ns.over&&ns.over.result==="mate")playSound("mate");
+ else if(BattleCore.inCheck(ns))playSound("check");
+ else if(res.move&&res.move.captured)playSound("capture");
+ else playSound("move");
+}
 function btMakeMove(from,to){
  const st=btSt(),mover=btTurn(),cand=bt.possible.find(x=>x.to===to);
  const go=promo=>{
@@ -1656,10 +1785,7 @@ function btMakeMove(from,to){
   if(!res.ok){btToast(res.reason);return;}
   const ns=res.state;
   btCommit(res);
-  if(ns.over&&ns.over.result==="mate")playSound("mate");
-  else if(BattleCore.inCheck(ns))playSound("check");
-  else if(res.move.captured)playSound("capture");
-  else playSound("move");
+  btSoundFor(res);
  };
  if(cand&&cand.flags.indexOf("p")>=0){
   btOpenSheet({title:"♟ Coronación",html:"<p>Elige en qué pieza se convierte tu peón.</p>",promo:mover,onPromo:go,buttons:[]});
@@ -1673,14 +1799,18 @@ function btCommit(res){
  btSave();btRender();
  const hasFx=res.fx&&res.fx.length;
  if(hasFx)btPlayFx(res);
- (res.events||[]).filter(e=>e.kind==="unlock").forEach(ev=>btQueue.push(()=>btUnlockPrompt(ev)));
+ (res.events||[]).filter(e=>e.kind==="unlock").forEach(ev=>{
+  if(btIsAi()&&ev.color===btAiColor())btQueue.push(()=>btAiUnlocked(ev));
+  else btQueue.push(()=>btUnlockPrompt(ev));
+ });
  if(res.state.over){
   const o=res.state.over;
   btQueue.push(()=>btOpenSheet({title:o.result==="mate"?"♛ ¡Jaque mate!":"🤝 Tablas",
    html:o.result==="mate"?'<p>Ganan <b>'+(o.winner==="w"?"las Blancas":"las Negras")+'</b>.</p>':'<p>'+o.reason+'.</p>',
-   buttons:[{t:"▶ Nueva partida",cls:"",fn:btNew},{t:"Ver el tablero",cls:"dim",fn:null}]}));
+   buttons:[{t:"▶ Nueva partida",cls:"",fn:()=>btNew(true)},{t:"Ver el tablero",cls:"dim",fn:null}]}));
  }
  setTimeout(btNextQueued,hasFx?1100:350);
+ if(!res.state.over)btAiKick(hasFx?1500:700);
 }
 
 // ---------- Habilidades: selección de objetivo y confirmación ----------
@@ -1712,7 +1842,8 @@ function btExecAbility(){
 }
 
 // ---------- Efectos visuales y sonoros ----------
-function btBox(sq){return {c:"abcdefgh".indexOf(sq.charAt(0)),r:8-parseInt(sq.charAt(1),10)};}
+function btFlip(){return btIsAi()&&bt.human==="b";}
+function btBox(sq){const f=btFlip(),file="abcdefgh".indexOf(sq.charAt(0)),rank=parseInt(sq.charAt(1),10);return {c:f?7-file:file,r:f?rank-1:8-rank};}
 function btFxSq(sq,cls,ms,scale){
  const b=btBox(sq),d=document.createElement("div");
  d.className="fxsq "+cls;d.style.left=(b.c*12.5)+"%";d.style.top=(b.r*12.5)+"%";
@@ -1765,7 +1896,9 @@ function btRenderBoard(){
  if(mode&&mode.kind==="ability"&&mode.chosen){const o=mode.options[mode.chosen];preview={removed:o.removed||[],shield:o.shield||[],to:o.to||null};}
  const lk=st.last;
  const checkSq=(!st.over&&BattleCore.inCheck(st))?BattleCore.kingSquare(st.fen,turn):null;
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+ const flip=btFlip();
+ for(let dr=0;dr<8;dr++)for(let dc=0;dc<8;dc++){
+  const r=flip?7-dr:dr,c=flip?7-dc:dc;
   const name="abcdefgh"[c]+(8-r),sq=document.createElement("div"),p=pos[r][c];
   sq.className="square "+((r+c)%2===0?"light":"dark");
   if(lk&&(lk.from===name||lk.to===name))sq.classList.add("last");
@@ -1795,11 +1928,12 @@ function btRenderBoard(){
 }
 function btRenderBars(){
  const st=btSt(),turn=btTurn(),over=!!st.over;
+ $("btWrapW").style.order=btFlip()?2:4;$("btWrapB").style.order=btFlip()?4:2;
  ["w","b"].forEach(color=>{
   const bar=$(color==="w"?"btBarW":"btBarB");bar.innerHTML="";
   BT_ORDER.forEach(t=>{
    const s=st.skills[color][t],tg=BattleCore.TARGET[t],chip=document.createElement("button");
-   chip.className="chip "+s.status+(s.status==="assigned"&&turn===color&&!over?" ready":"");
+   chip.className="chip "+s.status+(s.status==="assigned"&&btCanAct(color)?" ready":"");
    chip.style.setProperty("--p",Math.round(s.progress*100/tg)+"%");
    const label=s.status==="mission"?s.progress+"/"+tg:(s.status==="unlocked"?"★":"✓");
    chip.innerHTML=pieceSvg(color,t)+"<span>"+label+"</span>";
@@ -1807,6 +1941,8 @@ function btRenderBars(){
    bar.appendChild(chip);
   });
   $(color==="w"?"btWrapW":"btWrapB").classList.toggle("active",turn===color&&!over);
+  const nm=(color==="w"?"⚪ BLANCAS":"⚫ NEGRAS");
+  $(color==="w"?"btTitleW":"btTitleB").textContent=btIsAi()?(color===bt.human?"TÚ · "+nm:"🤖 IA ("+LEVEL_NAMES[bt.level]+") · "+nm):nm;
  });
 }
 function btRenderBanner(){
@@ -1838,10 +1974,15 @@ function btRenderBanner(){
 function btStatusText(){
  const st=btSt();
  if(st.over){
+  if(st.over.result==="mate"&&btIsAi())return st.over.winner===bt.human?"♛ ¡JAQUE MATE! ¡Ganaste! 🎉":"♛ ¡JAQUE MATE! Gana la IA";
   if(st.over.result==="mate")return "♛ ¡JAQUE MATE! Ganan las "+(st.over.winner==="w"?"BLANCAS":"NEGRAS");
   return "🤝 Tablas: "+st.over.reason;
  }
  const t=btTurn();
+ if(btIsAi()){
+  if(t===btAiColor())return "🤖 La IA piensa…";
+  return "Tu turno "+(t==="w"?"⚪":"⚫")+(BattleCore.inCheck(st)?" — ¡JAQUE!":"");
+ }
  return (t==="w"?"⚪ Turno de las Blancas":"⚫ Turno de las Negras")+(BattleCore.inCheck(st)?" — ¡JAQUE!":"");
 }
 function btRenderHistory(){
@@ -1863,23 +2004,36 @@ function btRender(){
 }
 
 // ---------- Partida: nueva, continuar, deshacer, rehacer ----------
-function btReset(){bt.selected=null;bt.possible=[];bt.mode=null;btQueue=[];}
-function btNew(){
- bt={states:[BattleCore.newState()],idx:0,selected:null,possible:[],mode:null};
- btQueue=[];btSave();showScreen("battle");btRender();
+function btReset(){bt.selected=null;bt.possible=[];bt.mode=null;btQueue=[];btAiCancel();}
+function btNew(keep){
+ let vs=btSetup.vs,level=btSetup.level,human="w";
+ if(keep&&bt){vs=bt.vs;level=bt.level;human=bt.human;}
+ else if(vs==="ai")human=btSetup.choice==="r"?(Math.random()<0.5?"w":"b"):btSetup.choice;
+ btAiCancel();
+ bt={states:[BattleCore.newState()],idx:0,selected:null,possible:[],mode:null,vs,level,human};
+ btQueue=[];btSave();showScreen("battle");btRender();btAiKick(700);
 }
 function btContinue(){
  const d=btRead();if(!d)return;
- bt={states:d.states,idx:d.idx,selected:null,possible:[],mode:null};
- btQueue=[];showScreen("battle");btRender();
+ btAiCancel();
+ bt={states:d.states,idx:d.idx,selected:null,possible:[],mode:null,vs:d.vs==="ai"?"ai":"two",level:d.level||"medium",human:d.human||"w"};
+ btQueue=[];showScreen("battle");btRender();btAiKick(700);
 }
+function btTurnAt(i){return BattleCore.turnOf(bt.states[i]);}
 function btUndo(){
  if(!bt||bt.idx<=0||btSheetOpen)return;
- bt.idx--;btReset();btSave();btRender();playSound("move");
+ let t=bt.idx-1;
+ if(btIsAi()){
+  while(t>0&&btTurnAt(t)!==bt.human)t--;
+  if(btTurnAt(t)!==bt.human){btToast("No hay jugadas tuyas que deshacer.");return;}
+ }
+ bt.idx=t;btReset();btSave();btRender();playSound("move");btAiKick(700);
 }
 function btRedo(){
  if(!bt||bt.idx>=bt.states.length-1||btSheetOpen)return;
- bt.idx++;btReset();btSave();btRender();playSound("move");
+ let t=bt.idx+1;
+ if(btIsAi()){while(t<bt.states.length-1&&btTurnAt(t)!==bt.human)t++;}
+ bt.idx=t;btReset();btSave();btRender();playSound("move");btAiKick(700);
 }
 function openBattleIntro(){
  const box=$("btCards");box.innerHTML="";
@@ -1894,19 +2048,89 @@ function openBattleIntro(){
  $("btContBtn").style.display=btRead()?"":"none";
  showScreen("battleIntro");
 }
+function btWireChips(boxId,key,cb){
+ const box=$(boxId);
+ function paint(){Array.from(box.children).forEach(b=>b.classList.toggle("sel",b.dataset.v===btSetup[key]));if(cb)cb();}
+ Array.from(box.children).forEach(b=>b.addEventListener("click",()=>{btSetup[key]=b.dataset.v;paint();}));
+ paint();
+}
+function btPaintSetup(){
+ $("btAiOpts").style.display=btSetup.vs==="ai"?"flex":"none";
+ $("btLevelDesc").textContent=LEVEL_DESC[btSetup.level]||"";
+}
+btWireChips("btVsChips","vs",btPaintSetup);
+btWireChips("btLevelChips","level",btPaintSetup);
+btWireChips("btColorChips","choice");
 $("battleBtn").addEventListener("click",openBattleIntro);
 $("btIntroBack").addEventListener("click",()=>showScreen("mode"));
-$("btNewBtn").addEventListener("click",()=>{if(btRead()&&!confirm("Hay una partida de Battle Skills guardada. ¿Empezar una nueva y borrarla?"))return;btNew();});
+$("btNewBtn").addEventListener("click",()=>{if(btRead()&&!confirm("Hay una partida de Battle Skills guardada. ¿Empezar una nueva y borrarla?"))return;btNew(false);});
 $("btContBtn").addEventListener("click",btContinue);
 $("btUndo").addEventListener("click",btUndo);
 $("btRedo").addEventListener("click",btRedo);
 $("btRulesBtn").addEventListener("click",()=>{if(!btSheetOpen)btRulesSheet();});
-$("btRestart").addEventListener("click",()=>{if(btSheetOpen)return;if(bt.idx>0&&!btSt().over&&!confirm("¿Reiniciar la partida de Battle Skills?"))return;btNew();});
-$("btMenu").addEventListener("click",()=>{if(btSheetOpen)return;btSave();openBattleIntro();});
+$("btRestart").addEventListener("click",()=>{if(btSheetOpen)return;if(bt.idx>0&&!btSt().over&&!confirm("¿Reiniciar la partida de Battle Skills?"))return;btNew(true);});
+$("btMenu").addEventListener("click",()=>{if(btSheetOpen)return;btAiCancel();btSave();openBattleIntro();});
 $("btBackdrop").addEventListener("click",()=>{
  // Las hojas informativas se pueden cerrar tocando fuera; las de decisión (coronación) no.
  if(btSheetOpen&&!$("btPromoRow"))btCloseSheet();
 });
+
+// ---------- IA en Battle Skills ----------
+function btAiCancel(){btAiToken++;btAiBusy=false;if(typeof cancelAI==="function")cancelAI();}
+function btAiKick(delay){
+ if(!btIsAi())return;
+ setTimeout(btAiTry,delay||500);
+}
+function btAiTry(){
+ if(!btIsAi()||currentScreen!=="battle"||!btAiTurn()||btAiBusy)return;
+ if(btSheetOpen||btQueue.length){setTimeout(btAiTry,350);return;}
+ btAiPlay();
+}
+function btAiUnlocked(ev){
+ const info=BattleCore.INFO[ev.type];
+ if(!ev.auto){
+  const sq=BattleAI.pickPiece(btSt(),ev.color,ev.type);
+  if(sq){const ns=BattleCore.assign(btSt(),ev.color,ev.type,sq);if(ns){bt.states[bt.idx]=ns;btSave();btRender();}}
+ }
+ playSound("unlock");
+ btToast("🤖 La IA desbloqueó "+info.name);
+}
+async function btAiPlay(){
+ const token=++btAiToken;btAiBusy=true;
+ const color=btAiColor(),level=bt.level;
+ const pre=BattleAI.assignPending(btSt(),color);
+ if(pre!==btSt()){bt.states[bt.idx]=pre;btSave();}
+ btRender();
+ const t0=Date.now();
+ let a=null;
+ try{
+  a=await BattleAI.decide(btSt(),color,level,(items,depth,ms)=>requestRank(items,depth,ms).then(r=>r||items.map((x,i)=>({i,score:0,mate:false}))));
+ }catch(e){a=null;}
+ if(token!==btAiToken)return;
+ const wait=Math.max(0,700-(Date.now()-t0));
+ setTimeout(()=>{
+  if(token!==btAiToken)return;
+  btAiBusy=false;
+  if(!btAiTurn())return;
+  if(!a){
+   const mv=BattleCore.legalMoves(btSt());
+   if(!mv.length)return;
+   a={kind:"move",from:mv[0].from,to:mv[0].to,promotion:mv[0].promotion||undefined};
+  }
+  btAiExecute(a);
+ },wait);
+}
+function btAiExecute(a){
+ const st=btSt(),color=btAiColor();
+ const res=a.kind==="move"?BattleCore.playMove(st,{from:a.from,to:a.to,promotion:a.promotion}):BattleCore.useAbility(st,color,a.type,a.target,a.promotion);
+ if(!res.ok){btToast("La IA no pudo jugar: "+res.reason);return;}
+ btCommit(res);
+ if(a.kind==="move")btSoundFor(res);
+ else{
+  btToast("🤖 La IA usó "+BattleCore.INFO[a.type].name);
+  if(res.state.over&&res.state.over.result==="mate")setTimeout(()=>playSound("mate"),700);
+ }
+}
 let installPrompt;
 let reloadingForUpdate=false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate){reloadingForUpdate=false;window.location.reload();}});

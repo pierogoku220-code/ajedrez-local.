@@ -1,4 +1,4 @@
-AJEDREZ LOCAL – VERSIÓN 12
+AJEDREZ LOCAL – VERSIÓN 13
 
 Correcciones:
 - Se corrigió el desbloqueo del audio para navegadores Android.
@@ -75,5 +75,15 @@ Ajedrez para 2 jugadores con una habilidad especial por tipo de pieza. Cada habi
 - Rey: Aura real (protege a las piezas aliadas pegadas al rey). Misión: sobrevivir 10 turnos propios sin recibir jaque.
 Reglas de seguridad: ninguna habilidad captura al rey, deja a tu rey en jaque ni evita un jaque mate; los escudos no valen si el rival está en jaque. El motor de ajedrez comprueba la legalidad después de cada efecto.
 Deshacer/Rehacer conservan el estado de las habilidades y la partida se guarda sola (Continuar partida).
+
+AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
+
+
+V13: IA RECALIBRADA Y BATTLE SKILLS CONTRA LA COMPUTADORA
+- Ya no hay jugadas al azar ni "descuidos" absurdos. La computadora siempre ve las capturas y las amenazas inmediatas; se equivoca porque mira pocas jugadas hacia adelante y porque elige, entre jugadas razonables, una que no siempre es la mejor.
+  Fácil: no regala piezas pero no ve las trampas. Medio: ve las amenazas cercanas. Difícil: juega con solidez pero no calcula muy lejos.
+- Es más rápida (poda de la búsqueda) y sigue siendo más débil que los niveles originales.
+- Battle Skills ahora se puede jugar contra la IA: Jugar > Battle Skills > Rival: "Contra la IA", elige dificultad y color. La IA desbloquea, asigna y usa habilidades sola (también Rayo, Explosión, Escudo, Aura, Salto e Impulso) y siempre respeta las mismas reglas que tú.
+- Si juegas con negras contra la IA, el tablero se gira. "Deshacer" quita tu jugada y la de la IA.
 
 AL ACTUALIZAR EN GITHUB sube estos TRES archivos (reemplazando los anteriores): index.html, sw.js y chess.min.js.
